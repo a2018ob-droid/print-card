@@ -1,0 +1,21 @@
+{"items":[
+{"id":"@fallah","look":{"ay":0,"as":1,"ey":-0.6,"es":1,"pg":5.5,"px":-1,"py":0,"ps":1,"nx":0,"tx":0}},
+{"id":"l50","code":"50","ar":"مبروم المدينة جامبو","en":"MABROOM AL MADINA JUMBO","price":"80","unit":"1KG","look":{"ay":-0.3,"as":1,"ey":-0.6,"es":1,"pg":5,"px":-0.5,"py":0,"ps":1,"nx":0,"tx":0}},
+{"id":"l29","code":"29","ar":"سكري القصيم مفتل","en":"SUKARI AL QASSIM MUFFTAL","price":"35","unit":"1KG","look":{"ay":-0.6,"as":1,"ey":-0.9,"es":1,"pg":5,"px":-1,"py":0,"ps":1,"nx":0,"tx":0}},
+{"id":"l66","code":"66","ar":"عنبرة المدينة جامبو","en":"ANBARA AL MADINA JUMBO","price":"74","unit":"1KG","look":{"ay":0,"as":1,"ey":-0.6,"es":1,"pg":5.5,"px":-1,"py":0,"ps":1,"nx":0,"tx":0}},
+{"id":"l30","code":"30","ar":"سكري القصيم جالكسي ملكي","en":"SUKARI AL QASSIM ROYAL GALAXY","price":"35","unit":"1KG","look":{"ay":-0.6,"as":1,"ey":-0.9,"es":1,"pg":6.5,"px":-1,"py":0,"ps":1,"nx":3,"tx":-1}},
+{"id":"l26","code":"26","ar":"صقعي القصيم جالكسي","en":"SAQAEE AL QASSIM GALAXY","price":"45","unit":"1KG","look":{"ay":0,"as":1,"ey":-0.3,"es":1,"pg":5.5,"px":-1,"py":0,"ps":1,"nx":0.5,"tx":0}},
+{"id":"l215","code":"215","ar":"خلاص مبروم وادي الدواسر","en":"KHALAS MABROOM WADI AL DAWASIR","price":"39","unit":"1KG","look":{"ay":0,"as":1,"ey":0,"es":1,"pg":7,"px":-1.5,"py":0,"ps":1,"nx":0,"tx":-1.5}},
+{"id":"l31","code":"31","ar":"عجوة المدينة جامبو","en":"AJWA AL MADINA JUMBO","price":"110","unit":"1KG","look":{"ay":0,"as":1,"ey":-0.6,"es":1,"pg":5.5,"px":-1.5,"py":0,"ps":1,"nx":0,"tx":0}},
+{"id":"l32","code":"32","ar":"خضري درجة أولى مبروم","en":"KHUDARY MABROOM HIGH QUALITY","price":"55","unit":"1KG","look":{"ay":0,"as":1,"ey":0,"es":1,"pg":7.5,"px":0,"py":0,"ps":1,"nx":0,"tx":0}},
+{"id":"l210","code":"210","ar":"لبانة القصيم","en":"LUBANA AL QASSIM","price":"45","unit":"1KG","look":{"ay":0,"as":1,"ey":-0.9,"es":1,"pg":3,"px":-1,"py":0,"ps":1,"nx":0,"tx":0}},
+{"id":"l33","code":"33","ar":"مجدول القصيم جالكسي جامبو","en":"MAJDOOL AL QASSIM GALAXY JUMBO","price":"60","unit":"1KG","look":{"ay":0,"as":1,"ey":-0.6,"es":1,"pg":6,"px":-1.5,"py":0,"ps":1,"nx":0,"tx":-0.5}},
+{"id":"l35","code":"35","ar":"عجوة المدينة ملكي","en":"AJWA AL MADINA JUMBO ROYAL","price":"160","unit":"1KG","look":{"ay":0,"as":1,"ey":-0.6,"es":1,"pg":7.5,"px":0,"py":0,"ps":1,"nx":0,"tx":0}},
+{"id":"l87","code":"87","ar":"شيشي القصيم مبروم","en":"SHISHI AL QASSIM MABROOM","price":"30","unit":"1KG","look":{"ay":-0.6,"as":1,"ey":0,"es":1,"pg":6.5,"px":0.5,"py":0,"ps":1,"nx":-1.5,"tx":-0.5}},
+{"id":"l40","code":"40","ar":"لبانة القصيم درجة أولى","en":"LUBANA AL QASSIM HIGH QUALITY","price":"59","unit":"1KG","look":{"ay":0,"as":1,"ey":-1.2,"es":1,"pg":6,"px":-1,"py":0,"ps":1,"nx":-1.5,"tx":0}},
+{"id":"l25","code":"25","ar":"مجدول القصيم ذهبي جامبو","en":"MAJDOOL AL QASSIM GOLD JUMBO","price":"45","unit":"1KG","look":{"ay":0,"as":1,"ey":-0.3,"es":1,"pg":5.5,"px":-1.5,"py":0,"ps":1,"nx":0,"tx":-1.5}},
+{"id":"l27","code":"27","ar":"عجوة المدينة فاخر","en":"AJWA AL MADINA DELUXE","price":"75","unit":"1KG","look":{"ay":0,"as":1,"ey":0,"es":1,"pg":5,"px":-2,"py":0,"ps":1,"nx":0,"tx":0}},
+{"id":"b1","cat":"box","code":"","ar":"عبوة تمر لبانة العلا سوبر","en":"Super Al-Ula Lubana Dates Pack","price":"46","unit":"1 PCS","look":{"ay":0,"as":1,"ey":0,"es":1,"pg":3,"px":-1,"py":0,"ps":1,"nx":0,"tx":0.5}},
+{"id":"b2","cat":"box","code":"","ar":"عبوة تمر برني العلا سوبر","en":"Super Al-Ula Barni Dates Pack","price":"38","unit":"1 PCS","look":{"ay":0,"as":1,"ey":0,"es":1,"pg":0.5,"px":0.5,"py":0,"ps":1,"nx":0,"tx":1}},
+{"id":"b3","cat":"box","code":"","ar":"عبوة تمر مبروم العلا سوبر","en":"Super Al-Ula Mabroom Dates Pack","price":"57","unit":"1 PCS","look":{"ay":0,"as":1,"ey":0,"es":1,"pg":1,"px":1.5,"py":0,"ps":1,"nx":0,"tx":0.5}}
+]}
