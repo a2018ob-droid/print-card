@@ -16,7 +16,7 @@
 body{margin:0;background:var(--cream);color:var(--dark);font:400 18px/1.55 Somar,Tahoma,sans-serif}
 h1,h2,p{margin:0}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--olive);color:#fff;padding:9px 16px}header button{min-height:44px;padding:4px 16px;border-color:rgb(255 255 255/.6);color:#fff;font-size:16px}
-dialog{width:min(520px,calc(100vw - 24px));max-height:92vh;overflow:auto;border:0;border-radius:18px;padding:20px;background:var(--cream);color:inherit}dialog::backdrop{background:rgb(40 39 22/.6)}dialog form{gap:14px}#flip[open]{display:grid;gap:14px}#flip ol{margin:0;padding-inline-start:24px;display:grid;gap:8px}dialog h2{font-size:21px}.go2{background:var(--olive);color:#fff}.pub{display:grid;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:16px}#wrong,#sWrong,#sSaveBad,#hubBad{color:#8a2f12;font-weight:700}#wrong:empty,#sWrong:empty,#wWrong:empty,#qWrong:empty,#kWrong:empty,#vWrong:empty,#wSaveBad:empty,#qSaveBad:empty,#kSaveBad:empty,#vSaveBad:empty,#sSaveBad:empty,#hubBad:empty{display:none}
+dialog{width:min(520px,calc(100vw - 24px));max-height:92vh;overflow:auto;border:0;border-radius:18px;padding:20px;background:var(--cream);color:inherit}dialog::backdrop{background:rgb(40 39 22/.6)}dialog form{gap:14px}#flip[open]{display:grid;gap:14px}#flip ol{margin:0;padding-inline-start:24px;display:grid;gap:8px}dialog h2{font-size:21px}.go2{background:var(--olive);color:#fff}.pub{display:grid;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:16px}#wrong,#sWrong,#sSaveBad,#hubBad{color:#8a2f12;font-weight:700}#wrong:empty,#sWrong:empty,#wWrong:empty,#qWrong:empty,#kWrong:empty,#xWrong:empty,#vWrong:empty,#wSaveBad:empty,#qSaveBad:empty,#kSaveBad:empty,#xSaveBad:empty,#vSaveBad:empty,#sSaveBad:empty,#hubBad:empty{display:none}
 h1{font-size:21px;font-weight:700}
 main{max-width:1080px;margin:auto;padding:0 16px 120px;display:grid;gap:22px}
 @media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:36px;padding-top:24px}}
@@ -47,7 +47,7 @@ button{min-height:52px;padding:8px 18px;border:1.5px solid var(--olive);border-r
 #menu a:active{background:#fff}@media(hover:hover){#menu a:hover{background:#fff}}
 #chosen{padding:12px;border-radius:14px;background:var(--olive);color:#fff;scroll-margin-top:calc(70vw + 40px)}#chosen h2{font-size:17px;font-weight:700;margin-bottom:8px}#chosen .row{margin:0 0 6px;border-color:transparent;background:#fff}#chosen .row i{background:var(--olive);border-color:var(--olive);color:#fff}#chosen .row em{color:#8a2f12;text-decoration:underline;text-underline-offset:5px}#chosen .free{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px;padding:6px 12px;margin-bottom:6px;border:1.5px dashed rgb(255 255 255/.7);border-radius:10px;font-size:16px}#chosen .free button{min-height:44px;padding:4px 14px;border-color:transparent;background:var(--cream);font-size:16px}#chosen .all{width:100%;min-height:44px;border-color:rgb(255 255 255/.6);color:#fff;font-size:16px}
 @media(min-width:900px){#chosen{scroll-margin-top:16px}}#chosen.look{animation:look .35s 3 alternate}@keyframes look{to{background:#9a5a17}}@media(prefers-reduced-motion:reduce){#chosen.look{animation:none;background:#9a5a17}}
-#panel .fix button,#wPanel .fix button,#qPanel .fix button,#kPanel .fix button,#vPanel .fix button,#edit .fix button{min-height:44px;padding:4px 16px;font-size:16px}.lay{display:grid;gap:14px}.layView{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 1px 6px rgb(56 55 31/.25)}.layTop{position:sticky;top:-20px;z-index:2;margin:0 -20px;padding:12px 20px 8px;background:var(--cream)}.layNav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:15px;text-align:center}.layNav button{min-width:48px;min-height:44px;padding:0;font-size:24px}.lay input[type=range]{min-height:46px;padding:0;border:0;background:none;accent-color:var(--olive)}.lay .layBox{display:grid;gap:12px;padding:12px;border-radius:12px;background:#fff}.layTip{font-size:15px;line-height:1.5}.layBox h3{font-size:18px}.layBox label{font-weight:400}.lay .go2:disabled{opacity:.5}
+#panel .fix button,#wPanel .fix button,#qPanel .fix button,#kPanel .fix button,#xPanel .fix button,#vPanel .fix button,#edit .fix button{min-height:44px;padding:4px 16px;font-size:16px}.lay{display:grid;gap:14px}.layView{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 1px 6px rgb(56 55 31/.25)}.layTop{position:sticky;top:-20px;z-index:2;margin:0 -20px;padding:12px 20px 8px;background:var(--cream)}.layNav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:15px;text-align:center}.layNav button{min-width:48px;min-height:44px;padding:0;font-size:24px}.lay input[type=range]{min-height:46px;padding:0;border:0;background:none;accent-color:var(--olive)}.lay .layBox{display:grid;gap:12px;padding:12px;border-radius:12px;background:#fff}.layTip{font-size:15px;line-height:1.5}.layBox h3{font-size:18px}.layBox label{font-weight:400}.lay .go2:disabled{opacity:.5}
 #panel>.steps{margin:12px 0}#prices{display:grid;gap:12px}#alist{max-height:46vh;overflow:auto;overscroll-behavior:contain}#alist h3{margin:12px 0 6px;font-size:16px}#alist h3:first-child{margin-top:0}
 .pr{margin-bottom:6px;padding:0 12px;border:0;border-radius:10px;background:#fff}.pr summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;min-height:56px;padding:6px 0;text-decoration:none;line-height:1.35}.pr summary::-webkit-details-marker{display:none}.pr small{display:block;font-size:14px;font-weight:400}.pr em{font-style:normal;color:#9a5a17;white-space:nowrap}.pr form{padding-bottom:12px}.pr input{background:var(--cream);font-size:22px;font-weight:700;color:#9a5a17}.pr .del{border-color:#8a2f12;color:#8a2f12}.pr .sure{background:#8a2f12;color:#fff}
 #changes{display:grid;gap:6px;max-height:30vh;overflow:auto}#changes:empty{display:none}#changes div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 12px;border-radius:10px;background:#fff;line-height:1.45}#changes b{display:block}#changes button{min-height:44px;padding:4px 12px;font-size:15px}
@@ -56,7 +56,7 @@ button{min-height:52px;padding:8px 18px;border:1.5px solid var(--olive);border-r
 .big{display:flex;justify-content:center;align-items:center;gap:8px;position:sticky;top:0;z-index:2;margin:-16px -16px 0;padding:12px 16px 10px;background:#fff;border-radius:16px 16px 0 0}.big canvas{flex:0 1 290px;margin:0;cursor:pointer}.big button{flex:0 0 42px;min-height:72px;padding:0;font-size:26px;border-color:var(--line)}.tabs button{flex:1 1 0;min-height:48px;padding:4px 6px;font-size:16px;border-color:var(--line)}.tabs [aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three button,.prod>.two button{min-height:48px;padding:4px 8px;font-size:15px}.del{border-color:#8a2f12;color:#8a2f12}
 .slide>div{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:10px;align-items:center}.slide button{min-height:46px;padding:0;font-size:15px;border-color:var(--line)}.prod input[type=range]{min-height:46px;padding:0;border:0;background:none;accent-color:var(--olive)}#sMore{background:#fff}
 .prod .one{border-radius:0;box-shadow:0 1px 6px rgb(56 55 31/.25);max-width:340px;margin:auto}.prod.new{outline:3px solid var(--sand)}.fix{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px}.fix b{font-size:22px;color:#9a5a17}.qty{display:flex;align-items:center;gap:8px}.qty button{width:48px;min-height:48px;padding:0;font-size:22px}.qty output{min-width:34px;text-align:center;font-size:20px;font-weight:700}
-#sPanel>.steps,#wPanel>.steps,#qPanel>.steps,#kPanel>.steps,#vPanel>.steps{margin:12px 0}#sPrices,#wPrices,#qPrices,#kPrices,#vPrices{max-height:52vh;overflow:auto}.fl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.35}.fl button{min-height:44px;padding:4px 12px;font-size:15px}.pr form+form{border-top:1px solid var(--line);padding-top:10px}.pr form+form input{font-size:17px;font-weight:400;color:inherit}
+#sPanel>.steps,#wPanel>.steps,#qPanel>.steps,#kPanel>.steps,#xPanel>.steps,#vPanel>.steps{margin:12px 0}#sPrices,#wPrices,#qPrices,#kPrices,#xPrices,#vPrices{max-height:52vh;overflow:auto}.fl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.35}.fl button{min-height:44px;padding:4px 12px;font-size:15px}.pr form+form{border-top:1px solid var(--line);padding-top:10px}.pr form+form input{font-size:17px;font-weight:400;color:inherit}
 .home,#toHome{display:grid;place-items:center;min-height:44px;padding:4px 14px;border:1.5px solid rgb(255 255 255/.6);border-radius:10px;color:#fff;font-size:16px;font-weight:700;text-decoration:none}header h1{flex:1}h1:focus{outline:0}
 .off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .steps button{flex:1 1 0;min-height:50px;padding:6px 8px;background:#fff;border-color:var(--line)}.steps [aria-selected=true]{background:var(--dark);border-color:var(--dark);color:#fff}
@@ -92,7 +92,8 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
 #wPrices h3,
 #qPrices h3,
 #kPrices h3,
-#vPrices h3{margin:14px 0 6px;font-size:16px}#wPrices h3:first-child,#qPrices h3:first-child,#kPrices h3:first-child,#vPrices h3:first-child{margin-top:0}#wCats button,#qCats button,#kCats button,#vCats button{min-height:54px;font-size:17px;font-weight:700;background:#fff}#wCats,#qCats,#kCats,#vCats,#sMore{background:none;border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#wCats p,#qCats p,#kCats p,#vCats p{grid-column:1/-1;margin:8px 0 0;font-size:17px;font-weight:700}#wCats button:last-child:nth-child(even),#qCats button:last-child:nth-child(even),#kCats button:last-child:nth-child(even),#vCats button:first-child,#vCats button:last-child:nth-child(odd){grid-column:1/-1}#sMore button{min-height:54px;font-size:17px;font-weight:700;background:#fff}#sMore [aria-pressed=true]{background:var(--olive);border-color:var(--olive)}#wCats [aria-pressed=true],#qCats [aria-pressed=true],#kCats [aria-pressed=true],#vCats [aria-pressed=true]{background:var(--dark)}#wHead,#qHead,#kHead,#vHead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#wrapped .cList em,#loose .cList em,#sweets .cList em,#shop .cList em{white-space:nowrap}.styleBox{display:grid;gap:16px}.styleBtn{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;font-size:16px;border-color:var(--line)}.styleBtn::after{content:'';width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}.styleBtn[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}.scopeT{margin-bottom:6px;font-size:15px}.tabs .scope[aria-pressed=true]{background:var(--olive);border-color:var(--olive)}.wpr summary small{color:#9a5a17}#wPrices,#qPrices,#kPrices,#vPrices{margin-top:12px}.wpr form input{font-size:18px;font-weight:400;color:inherit}
+#xPrices h3,
+#vPrices h3{margin:14px 0 6px;font-size:16px}#wPrices h3:first-child,#qPrices h3:first-child,#kPrices h3:first-child,#xPrices h3:first-child,#vPrices h3:first-child{margin-top:0}#wCats button,#qCats button,#kCats button,#xCats button,#vCats button{min-height:54px;font-size:17px;font-weight:700;background:#fff}#wCats,#qCats,#kCats,#xCats,#vCats,#sMore{background:none;border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#wCats p,#qCats p,#kCats p,#xCats p,#vCats p{grid-column:1/-1;margin:8px 0 0;font-size:17px;font-weight:700}#wCats button:last-child:nth-child(even),#qCats button:last-child:nth-child(even),#kCats button:last-child:nth-child(even),#xCats button:last-child:nth-child(even),#vCats button:first-child,#vCats button:last-child:nth-child(odd){grid-column:1/-1}#sMore button{min-height:54px;font-size:17px;font-weight:700;background:#fff}#sMore [aria-pressed=true]{background:var(--olive);border-color:var(--olive)}#wCats [aria-pressed=true],#qCats [aria-pressed=true],#kCats [aria-pressed=true],#xCats [aria-pressed=true],#vCats [aria-pressed=true]{background:var(--dark)}#wHead,#qHead,#kHead,#xHead,#vHead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#wrapped .cList em,#loose .cList em,#sweets .cList em,#offers .cList em,#shop .cList em{white-space:nowrap}.styleBox{display:grid;gap:16px}.styleBtn{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;font-size:16px;border-color:var(--line)}.styleBtn::after{content:'';width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}.styleBtn[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}.scopeT{margin-bottom:6px;font-size:15px}.tabs .scope[aria-pressed=true]{background:var(--olive);border-color:var(--olive)}.wpr summary small{color:#9a5a17}#wPrices,#qPrices,#kPrices,#xPrices,#vPrices{margin-top:12px}.wpr form input{font-size:18px;font-weight:400;color:inherit}
 </style>
 <style id="pg"></style>
 </head>
@@ -108,6 +109,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
     <a href="#loose"><span><b>تمور فله وعبوات العلا</b><span>فله 9×6 سم، والعبوات 7×3.5 سم</span></span><canvas id="qMini" width="360" height="240" aria-hidden="true"></canvas></a>
     <a href="#sweets"><span><b>معاميل وتمريات</b><span>المعاميل 10×7.2 سم، والتمريات 10×5 سم</span></span><canvas id="kMini" width="400" height="288" aria-hidden="true"></canvas></a>
     <a href="#shop"><span><b>أسعار منتجات المحل</b><span>بطاقات 6×4 سم: الاسم والوزن والسعر</span></span><canvas id="vMini" width="420" height="280" aria-hidden="true"></canvas></a>
+    <a href="#offers"><span><b>العروض</b><span>السعر الحالي والسعر قبل العرض</span></span><canvas id="xMini" width="400" height="200" aria-hidden="true"></canvas></a>
   </nav>
 </section>
 <div id="maknooz" hidden>
@@ -215,6 +217,26 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
 </main>
 <div class="bar"><button type="button" class="go" id="kNext">التالي</button><button type="button" class="go" id="kPrint">طباعة</button><button type="button" id="kSave">حفظ</button><button type="button" id="kPdf">إرسال PDF</button></div>
 </div>
+<div id="offers" class="cardsec" hidden>
+<header><a href="#home" class="home">القائمة</a><h1 tabindex="-1">العروض</h1><button type="button" id="xLock">الإدارة</button></header>
+<main>
+  <div class="view"><canvas id="xPage" class="cPage" width="1260" height="1782" role="img" aria-label="الورقة كما ستُطبع" tabindex="0"></canvas><p id="xTip" class="cTip"></p></div>
+  <form id="xForm" autocomplete="off">
+    <div class="steps seg" role="tablist"><button type="button" role="tab" id="xT1">1. اختر المنتجات</button><button type="button" role="tab" id="xT2">2. عدّل واطبع</button></div>
+    <div id="xPick" class="cStack">
+      <div id="xCats" class="seg tabs" role="group" aria-label="القسم"></div>
+      <div id="xHead"><button type="button" id="xAll">اختر الكل</button><button type="button" id="xNew">+ عرض جديد</button></div>
+      <input id="xq" type="search" placeholder="ابحث بالاسم أو الكود" aria-label="ابحث بالاسم أو الكود">
+      <div id="xList" class="cList"></div>
+    </div>
+    <div id="xEdit" class="cStack">
+      <div id="xItems" class="cStack"></div>
+      <fieldset><legend>الطباعة</legend><div class="seg"><label><input type="radio" name="xSide" id="xSide1" value="1" checked><span>وجه واحد</span></label><label><input type="radio" name="xSide" id="xSide2" value="2"><span>وجه وقفا</span></label></div></fieldset>
+    </div>
+  </form>
+</main>
+<div class="bar"><button type="button" class="go" id="xNext">التالي</button><button type="button" class="go" id="xPrint">طباعة</button><button type="button" id="xSave">حفظ</button><button type="button" id="xPdf">إرسال PDF</button></div>
+</div>
 <div id="shop" class="cardsec" hidden>
 <header><a href="#home" class="home">القائمة</a><h1 tabindex="-1">أسعار منتجات المحل</h1><button type="button" id="vLock">الإدارة</button></header>
 <main>
@@ -290,6 +312,25 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
     <div id="kPrices"></div>
     <div class="pub"><div class="hubBox"><p class="hubState" role="status"></p><button type="button" class="hubOpen">اربط GitHub للتحديث التلقائي</button></div><p id="kCount" role="status"></p><button type="button" id="kPublish">نزّل ملف التحديث للموظفين</button><button type="button" id="kUndo">تراجع عن كل التعديلات</button><p class="hand">ارفع الملف <bdi>sweets.json</bdi> على GitHub مكان القديم، فيظهر الجديد عند الموظفين.</p>
       <div class="two"><button type="button" data-close>رجوع للبطاقات</button><button type="button" id="kOut">اقفل الإدارة</button></div></div>
+  </div>
+</dialog>
+<dialog id="xSaveBox" aria-labelledby="xSaveT">
+  <form id="xSaveF" autocomplete="off"><h2 id="xSaveT">حفظ التعديلات</h2>
+    <div class="seg"><label><input type="radio" name="xW" id="xW1" value="1" checked><span>هذه البطاقة</span></label><label><input type="radio" name="xW" id="xW2" value="2"><span>كل اللوح</span></label></div>
+    <p>ينحفظ الاسم والسعران والأماكن وحجم الخط والمسافات. والعرض الجديد ينضاف للقائمة.</p>
+    <div><label for="xKey">الرقم السري للإدارة</label><input id="xKey" type="password" dir="ltr" autocomplete="off"></div><p id="xSaveBad" role="alert"></p>
+    <div class="two"><button class="go2">احفظ</button><button type="button" id="xSaveNo">إلغاء</button></div></form>
+</dialog>
+<dialog id="xAdm" aria-label="إدارة العروض">
+  <form id="xLogin"><h2>قسم الإدارة</h2><div><label for="xPass">الرقم السري</label><input id="xPass" type="password" dir="ltr" autocomplete="off"></div><p id="xWrong" role="alert"></p>
+    <div class="two"><button class="go2">افتح</button><button type="button" data-close>إلغاء</button></div></form>
+  <div id="xPanel" hidden>
+    <h2>إدارة العروض</h2>
+    <div class="steps seg" role="tablist"><button type="button" role="tab" id="xA1">المنتجات والأسعار</button><button type="button" role="tab" id="xA2">التنسيق</button></div>
+    <div id="xLay" class="lay"></div>
+    <div id="xPrices"></div>
+    <div class="pub"><div class="hubBox"><p class="hubState" role="status"></p><button type="button" class="hubOpen">اربط GitHub للتحديث التلقائي</button></div><p id="xCount" role="status"></p><button type="button" id="xPublish">نزّل ملف التحديث للموظفين</button><button type="button" id="xUndo">تراجع عن كل التعديلات</button><p class="hand">ارفع الملف <bdi>offers.json</bdi> على GitHub مكان القديم، فيظهر الجديد عند الموظفين.</p>
+      <div class="two"><button type="button" data-close>رجوع للبطاقات</button><button type="button" id="xOut">اقفل الإدارة</button></div></div>
   </div>
 </dialog>
 <dialog id="vSaveBox" aria-labelledby="vSaveT">
@@ -693,7 +734,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
     give('products.json', new Blob([bundle(out, look)], { type: 'application/json' })).catch(e => e?.code !== 'declined' && say('ما نزل الملف، جرّب مرة ثانية'));
   });
   /* التنقل بين القائمة والأقسام */
-  const SECTIONS = ['maknooz', 'stuffed', 'wrapped', 'loose', 'sweets', 'shop'];
+  const SECTIONS = ['maknooz', 'stuffed', 'wrapped', 'loose', 'sweets', 'shop', 'offers'];
   function route(e) {
     const at = SECTIONS.find(n => '#' + n === location.hash) || 'home';
     document.querySelectorAll('dialog[open]').forEach(d => d.close());

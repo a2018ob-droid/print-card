@@ -77,7 +77,7 @@ self.cardSheet = (() => {
     const start = () => m = { ...(item ? o.own(item) || o.general(g) : o.general(g)) };
     function show() {
       const list = o.list(g), x = item || list[(at % list.length + list.length) % list.length], [w, h] = typeof o.size === 'function' ? o.size(g) : o.size, view = el('canvas', { width: w * 9, height: h * 9 }), now = () => item ? o.own(item) || o.general(g) : o.general(g);
-      view.className = 'layView'; view.setAttribute('role', 'img'); view.setAttribute('aria-label', 'معاينة البطاقة');
+      view.className = 'layView'; if (h > w) Object.assign(view.style, { maxWidth: '200px', margin: 'auto' }); view.setAttribute('role', 'img'); view.setAttribute('aria-label', 'معاينة البطاقة');
       const paint = () => { if (x) o.paint(view.getContext('2d'), 9, x, m); keep.disabled = eq(m, now()); back.disabled = item ? !o.own(item) && eq(m, now()) : eq(m, o.plain); };
       const keep = item ? btn('احفظ لهذا الصنف فقط', 'go2', () => { item = o.saveItem(item, eq(m, o.general(g)) ? null : { ...m }); start(); show(); }) : btn('احفظ وطبّق على ' + o.groups[g], 'go2', () => { o.saveGeneral(g, { ...m }); start(); show(); });
       const back = item ? btn('رجّعه للتنسيق العام', '', () => { if (o.own(item)) item = o.saveItem(item, null); start(); m = { ...o.general(g) }; show(); }) : btn('رجّع التنسيق الأصلي', '', () => { m = { ...o.plain }; show(); });
