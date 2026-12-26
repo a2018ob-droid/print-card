@@ -16,7 +16,7 @@
 body{margin:0;background:var(--cream);color:var(--dark);font:400 18px/1.55 Somar,Tahoma,sans-serif}
 h1,h2,p{margin:0}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--olive);color:#fff;padding:9px 16px}header button{min-height:44px;padding:4px 16px;border-color:rgb(255 255 255/.6);color:#fff;font-size:16px}
-dialog{width:min(520px,calc(100vw - 24px));max-height:92vh;overflow:auto;border:0;border-radius:18px;padding:20px;background:var(--cream);color:inherit}dialog::backdrop{background:rgb(40 39 22/.6)}dialog form{gap:14px}#flip[open]{display:grid;gap:14px}#flip ol{margin:0;padding-inline-start:24px;display:grid;gap:8px}dialog h2{font-size:21px}.go2{background:var(--olive);color:#fff}.pub{display:grid;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:16px}#wrong,#sWrong,#sSaveBad,#hubBad{color:#8a2f12;font-weight:700}#wrong:empty,#sWrong:empty,#wWrong:empty,#qWrong:empty,#kWrong:empty,#xWrong:empty,#vWrong:empty,#wSaveBad:empty,#qSaveBad:empty,#kSaveBad:empty,#xSaveBad:empty,#vSaveBad:empty,#sSaveBad:empty,#hubBad:empty{display:none}
+dialog{width:min(520px,calc(100vw - 24px));max-height:92vh;overflow:auto;border:0;border-radius:18px;padding:20px;background:var(--cream);color:inherit}dialog::backdrop{background:rgb(40 39 22/.6)}dialog form{gap:14px}dialog h2{font-size:21px}.go2{background:var(--olive);color:#fff}.pub{display:grid;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:16px}#wrong,#sWrong,#sSaveBad,#hubBad{color:#8a2f12;font-weight:700}#wrong:empty,#sWrong:empty,#wWrong:empty,#qWrong:empty,#kWrong:empty,#xWrong:empty,#vWrong:empty,#wSaveBad:empty,#qSaveBad:empty,#kSaveBad:empty,#xSaveBad:empty,#vSaveBad:empty,#sSaveBad:empty,#hubBad:empty{display:none}
 h1{font-size:21px;font-weight:700}
 main{max-width:1080px;margin:auto;padding:0 16px 120px;display:grid;gap:22px}
 @media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:36px;padding-top:24px}}
@@ -53,7 +53,9 @@ button{min-height:52px;padding:8px 18px;border:1.5px solid var(--olive);border-r
 #changes{display:grid;gap:6px;max-height:30vh;overflow:auto}#changes:empty{display:none}#changes div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 12px;border-radius:10px;background:#fff;line-height:1.45}#changes b{display:block}#changes button{min-height:44px;padding:4px 12px;font-size:15px}
 .cStack,#sFill,#sNewT{display:grid;gap:16px}#sTypes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#sTypes button{display:grid;gap:2px;align-content:center;min-height:66px;padding:8px 12px;background:#fff;border-color:var(--line);text-align:start;line-height:1.3;font-size:16px}#sTypes b{color:#9a5a17}#sTypes [aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#fff}#sTypes [aria-pressed=true] b{color:#fff}
 .cardsec h1{font-size:18px;line-height:1.3}.cardsec .bar button{padding:8px 6px}#sSheets{padding:12px;border-radius:14px;background:var(--olive);color:#fff}#sSheets h2{font-size:17px;margin-bottom:8px}#sSheets .row{color:var(--dark)}#sSheets .row:last-child{margin:0}#hubF ol{margin:0;padding-inline-start:24px;display:grid;gap:8px;line-height:1.6}#hubF a{color:#7a430c;font-weight:700}.hubBox{display:grid;gap:8px}.hubState:empty{display:none}.hubState{padding:10px 12px;border-radius:10px;background:#fff}.hubState.bad{color:#8a2f12;font-weight:700}.linked .hand{display:none}.cList h2{margin:0 0 8px;font-size:17px;line-height:1.4}.cList small,.cList b{display:block}.cList small{direction:ltr;text-align:right}#sFill{scroll-margin-top:calc(30vh + 34px)}.cPage{width:auto;max-width:100%;height:30vh;height:30svh;margin:auto;border-radius:4px;box-shadow:0 1px 8px rgb(56 55 31/.22)}.cTip{display:none;margin-top:8px;text-align:center;font-size:15px}.editing .cTip{display:block}.editing .cPage{height:min(48vh,440px);touch-action:none;cursor:grab}.cardsec.editing .view{position:static;box-shadow:none;padding-bottom:0}@media(min-width:900px){.cardsec .view,.cardsec.editing .view{position:sticky}.cPage,.editing .cPage{height:min(74vh,700px)}}
-.big{display:flex;justify-content:center;align-items:center;gap:8px;position:sticky;top:0;z-index:2;margin:-16px -16px 0;padding:12px 16px 10px;background:#fff;border-radius:16px 16px 0 0}.big canvas{flex:0 1 290px;margin:0;cursor:pointer}.nth{margin:0;text-align:center;font-weight:700}.big button:disabled{opacity:.35}.big button{flex:0 0 42px;min-height:72px;padding:0;font-size:26px;border-color:var(--line)}.tabs button{flex:1 1 0;min-height:48px;padding:4px 6px;font-size:16px;border-color:var(--line)}.tabs [aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three button,.prod>.two button{min-height:48px;padding:4px 8px;font-size:15px}.del{border-color:#8a2f12;color:#8a2f12}
+.big{display:flex;justify-content:center;align-items:center;gap:8px;position:sticky;top:0;z-index:2;margin:-16px -16px 0;padding:12px 16px 10px;background:#fff;border-radius:16px 16px 0 0}.big canvas{flex:0 1 290px;margin:0;cursor:pointer}.cStack .moreT{grid-column:1/-1!important;display:flex;justify-content:center;align-items:center;gap:10px;border:2px dashed var(--olive)!important;background:none!important;color:var(--dark)}.moreT i{font-style:normal;transition:transform .15s}.moreT[aria-expanded=true] i{transform:rotate(180deg)}.newStrip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #cd8440;margin-bottom:12px}.newStrip span{flex:1 1 180px;font-weight:700}.newStrip button{min-height:46px;padding:8px 16px;background:var(--olive);color:#fff;font-weight:700}
+#newDlg[open]{display:grid;gap:14px;width:min(620px,calc(100vw - 24px));padding-bottom:0}#newDlg p{margin:0}.newRows{display:grid;gap:12px}.newRow{background:#fff;border-radius:14px;padding:14px;display:grid;gap:10px}.newRow .head{display:flex;justify-content:space-between;align-items:center;gap:10px}.newRow h3{margin:0;font-size:17px}.newRow .head button{min-height:44px;padding:4px 16px}.newF{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.newF .wide{grid-column:1/-1}.newF label{font-size:15px}.newF select{width:100%;min-height:50px;border:2px solid var(--line);border-radius:12px;background:var(--cream);font:inherit;padding:8px 12px;color:inherit}#newDlg .moreT{min-height:52px;border:2px dashed var(--olive);background:none;font-weight:700}.newEnd{position:sticky;bottom:0;background:var(--cream);padding:12px 0 16px;display:grid;gap:4px;border-top:1px solid var(--line)}.plainBtn{border:0;background:none;text-decoration:underline;min-height:44px}
+.nth{margin:0;text-align:center;font-weight:700}.big button:disabled{opacity:.35}.big button{flex:0 0 42px;min-height:72px;padding:0;font-size:26px;border-color:var(--line)}.tabs button{flex:1 1 0;min-height:48px;padding:4px 6px;font-size:16px;border-color:var(--line)}.tabs [aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three button,.prod>.two button{min-height:48px;padding:4px 8px;font-size:15px}.del{border-color:#8a2f12;color:#8a2f12}
 .slide>div{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:10px;align-items:center}.slide button{min-height:46px;padding:0;font-size:15px;border-color:var(--line)}.prod input[type=range]{min-height:46px;padding:0;border:0;background:none;accent-color:var(--olive)}#sMore{background:#fff}
 .addP{width:100%;min-height:52px;border:2px dashed var(--olive,#5f5c3c);background:none;font-weight:700;font-size:17px}.solo{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 1px 8px rgb(56 55 31/.22);background:#fff}#page[hidden],#solo[hidden]{display:none!important}.picks{margin-bottom:14px}.picks button{flex:1 1 0;min-width:0;line-height:1.35}.picks bdi{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#edit .pickRow{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;text-align:start;padding:10px 16px}.pickRow span{flex:1;min-width:0}.pickRow b{display:block;font-size:18px}.pickRow small{font-weight:400}.pickRow em{font-style:normal;font-weight:700;color:#9a5a17}@media(max-width:899px){#maknooz.empty .view{display:none}#maknooz.empty main{padding-top:16px}#page{width:auto;max-width:100%;height:auto;max-height:32vh;margin:auto;display:block}#solo{width:auto;max-width:100%;max-height:36vh;margin:auto}}.prod .one{border-radius:0;box-shadow:0 1px 6px rgb(56 55 31/.25);max-width:340px;margin:auto}.prod.new{outline:3px solid var(--sand)}.fix{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px}.fix b{font-size:22px;color:#9a5a17}.qty{display:flex;align-items:center;gap:8px}.qty button{width:48px;min-height:48px;padding:0;font-size:22px}.qty output{min-width:34px;text-align:center;font-size:20px;font-weight:700}
 #sPanel>.steps,#wPanel>.steps,#qPanel>.steps,#kPanel>.steps,#xPanel>.steps,#vPanel>.steps{margin:12px 0}#sPrices,#wPrices,#qPrices,#kPrices,#xPrices,#vPrices{max-height:52vh;overflow:auto}.fl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.35}.fl button{min-height:44px;padding:4px 12px;font-size:15px}.pr form+form{border-top:1px solid var(--line);padding-top:10px}.pr form+form input{font-size:17px;font-weight:400;color:inherit}
@@ -122,13 +124,11 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
       <section id="chosen" aria-label="المنتجات المختارة" hidden></section>
       <fieldset><legend class="off">الحجم</legend><div class="seg" id="sizes"></div></fieldset>
       <input id="q" type="search" placeholder="ابحث باسم المنتج" aria-label="ابحث باسم المنتج">
-      <button type="button" id="addP" class="addP">+ أضف منتج جديد</button>
+      <button type="button" id="addP" class="addP">+ أضف منتجات جديدة</button>
       <div id="list"></div>
     </div>
     <div id="editStep">
       <div id="edit"></div>
-      <fieldset><legend>الطباعة</legend><div class="seg"><label><input type="radio" name="side" id="side2" value="2"><span>وجه وقفا</span></label><label><input type="radio" name="side" id="side1" value="1"><span>وجه واحد</span></label></div></fieldset>
-      <p id="dup">الطباعة على خطوتين: تطبع الوجه، ثم تقلب الورق وتطبع القفا. الصفحة توقفك بينهما.</p>
     </div>
   </form>
 </main>
@@ -143,16 +143,15 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
     <div id="sPick" class="cStack">
       <section id="sSheets" hidden><h2>أوراق محفوظة</h2><div id="sSheetList"></div></section>
       <fieldset><legend>اختر الصنف</legend><div id="sTypes"></div></fieldset>
-      <fieldset><legend>أضف من قوائم ثانية في نفس الورقة</legend><div id="sMore" class="seg tabs"></div></fieldset>
+      <fieldset><legend class="off">أصناف من أقسام أخرى</legend><div id="sMore" class="seg tabs"></div></fieldset>
       <div id="sFill" hidden>
         <div><label for="sq" id="sqL">الحشوة أو نوع المكسرات</label><input id="sq" placeholder="اكتب حشوة جديدة أو ابحث"></div>
-        <button type="button" class="go2" id="sNew"></button>
+        <button type="button" class="go2" id="sNew"></button><button type="button" id="sMany">+ أضف عدة حشوات جديدة</button>
         <div id="sList" class="cList"></div>
       </div>
     </div>
     <div id="sEdit" class="cStack">
       <div id="sItems" class="cStack"></div>
-      <fieldset><legend>الطباعة</legend><div class="seg"><label><input type="radio" name="sSide" id="sSide1" value="1" checked><span>وجه واحد</span></label><label><input type="radio" name="sSide" id="sSide2" value="2"><span>وجه وقفا</span></label></div></fieldset>
     </div>
   </form>
 </main>
@@ -166,13 +165,12 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
     <div class="steps seg" role="tablist"><button type="button" role="tab" id="wT1">1. اختر المنتجات</button><button type="button" role="tab" id="wT2">2. عدّل واطبع</button></div>
     <div id="wPick" class="cStack">
       <div id="wCats" class="seg tabs" role="group" aria-label="القسم"></div>
-      <div id="wHead"><button type="button" id="wAll">اختر الكل</button><button type="button" id="wNew">+ منتج جديد</button></div>
+      <div id="wHead"><button type="button" id="wAll">اختر الكل</button><button type="button" id="wNew">+ منتجات جديدة</button></div>
       <input id="wq" type="search" placeholder="ابحث بالاسم أو الكود" aria-label="ابحث بالاسم أو الكود">
       <div id="wList" class="cList"></div>
     </div>
     <div id="wEdit" class="cStack">
       <div id="wItems" class="cStack"></div>
-      <fieldset><legend>الطباعة</legend><div class="seg"><label><input type="radio" name="wSide" id="wSide1" value="1" checked><span>وجه واحد</span></label><label><input type="radio" name="wSide" id="wSide2" value="2"><span>وجه وقفا</span></label></div></fieldset>
     </div>
   </form>
 </main>
@@ -186,13 +184,12 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
     <div class="steps seg" role="tablist"><button type="button" role="tab" id="qT1">1. اختر المنتجات</button><button type="button" role="tab" id="qT2">2. عدّل واطبع</button></div>
     <div id="qPick" class="cStack">
       <div id="qCats" class="seg tabs" role="group" aria-label="القسم"></div>
-      <div id="qHead"><button type="button" id="qAll">اختر الكل</button><button type="button" id="qNew">+ منتج جديد</button></div>
+      <div id="qHead"><button type="button" id="qAll">اختر الكل</button><button type="button" id="qNew">+ منتجات جديدة</button></div>
       <input id="qq" type="search" placeholder="ابحث بالاسم أو الكود" aria-label="ابحث بالاسم أو الكود">
       <div id="qList" class="cList"></div>
     </div>
     <div id="qEdit" class="cStack">
       <div id="qItems" class="cStack"></div>
-      <fieldset><legend>الطباعة</legend><div class="seg"><label><input type="radio" name="qSide" id="qSide1" value="1" checked><span>وجه واحد</span></label><label><input type="radio" name="qSide" id="qSide2" value="2"><span>وجه وقفا</span></label></div></fieldset>
     </div>
   </form>
 </main>
@@ -206,13 +203,12 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
     <div class="steps seg" role="tablist"><button type="button" role="tab" id="kT1">1. اختر المنتجات</button><button type="button" role="tab" id="kT2">2. عدّل واطبع</button></div>
     <div id="kPick" class="cStack">
       <div id="kCats" class="seg tabs" role="group" aria-label="القسم"></div>
-      <div id="kHead"><button type="button" id="kAll">اختر الكل</button><button type="button" id="kNew">+ منتج جديد</button></div>
+      <div id="kHead"><button type="button" id="kAll">اختر الكل</button><button type="button" id="kNew">+ منتجات جديدة</button></div>
       <input id="kq" type="search" placeholder="ابحث بالاسم أو الكود" aria-label="ابحث بالاسم أو الكود">
       <div id="kList" class="cList"></div>
     </div>
     <div id="kEdit" class="cStack">
       <div id="kItems" class="cStack"></div>
-      <fieldset><legend>الطباعة</legend><div class="seg"><label><input type="radio" name="kSide" id="kSide1" value="1" checked><span>وجه واحد</span></label><label><input type="radio" name="kSide" id="kSide2" value="2"><span>وجه وقفا</span></label></div></fieldset>
     </div>
   </form>
 </main>
@@ -226,13 +222,12 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
     <div class="steps seg" role="tablist"><button type="button" role="tab" id="xT1">1. اختر المنتجات</button><button type="button" role="tab" id="xT2">2. عدّل واطبع</button></div>
     <div id="xPick" class="cStack">
       <div id="xCats" class="seg tabs" role="group" aria-label="القسم"></div>
-      <div id="xHead"><button type="button" id="xAll">اختر الكل</button><button type="button" id="xNew">+ عرض جديد</button></div>
+      <div id="xHead"><button type="button" id="xAll">اختر الكل</button><button type="button" id="xNew">+ عروض جديدة</button></div>
       <input id="xq" type="search" placeholder="ابحث بالاسم أو الكود" aria-label="ابحث بالاسم أو الكود">
       <div id="xList" class="cList"></div>
     </div>
     <div id="xEdit" class="cStack">
       <div id="xItems" class="cStack"></div>
-      <fieldset><legend>الطباعة</legend><div class="seg"><label><input type="radio" name="xSide" id="xSide1" value="1" checked><span>وجه واحد</span></label><label><input type="radio" name="xSide" id="xSide2" value="2"><span>وجه وقفا</span></label></div></fieldset>
     </div>
   </form>
 </main>
@@ -246,13 +241,12 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
     <div class="steps seg" role="tablist"><button type="button" role="tab" id="vT1">1. اختر المنتجات</button><button type="button" role="tab" id="vT2">2. عدّل واطبع</button></div>
     <div id="vPick" class="cStack">
       <div id="vCats" class="seg tabs" role="group" aria-label="القسم"></div>
-      <div id="vHead"><button type="button" id="vAll">اختر الكل</button><button type="button" id="vNew">+ منتج جديد</button></div>
+      <div id="vHead"><button type="button" id="vAll">اختر الكل</button><button type="button" id="vNew">+ منتجات جديدة</button></div>
       <input id="vq" type="search" placeholder="ابحث بالاسم أو الوزن" aria-label="ابحث بالاسم أو الوزن">
       <div id="vList" class="cList"></div>
     </div>
     <div id="vEdit" class="cStack">
       <div id="vItems" class="cStack"></div>
-      <fieldset><legend>الطباعة</legend><div class="seg"><label><input type="radio" name="vSide" id="vSide1" value="1" checked><span>وجه واحد</span></label><label><input type="radio" name="vSide" id="vSide2" value="2"><span>وجه وقفا</span></label></div></fieldset>
     </div>
   </form>
 </main>
@@ -407,13 +401,6 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
       <div class="two"><button type="button" data-close>رجوع للوحات</button><button type="button" id="out">اقفل الإدارة</button></div></div>
   </div>
 </dialog>
-<dialog id="flip" aria-labelledby="flipT">
-  <h2 id="flipT">الآن اطبع القفا</h2>
-  <ol><li>انتظر حتى يطلع كل الورق ويجف الحبر.</li><li>اقلب الورق على الجهة البيضاء، وأرجعه في درج الطابعة.</li><li>اضغط «اطبع القفا»، واختر <b>نفس عدد النسخ</b>.</li></ol>
-  <p>جرّب ورقة واحدة أول مرة. إذا طلع القفا مقلوبًا، لف الورق نصف دورة قبل ترجعه في الدرج.</p>
-  <button type="button" class="go2" id="back">اطبع القفا</button>
-  <div class="two"><button type="button" id="again">أعد طباعة الوجه</button><button type="button" id="done">انتهيت</button></div>
-</dialog>
 <p id="say" role="alert"></p>
 <div id="paper"><img alt=""></div>
 <div id="paper2"></div>
@@ -536,7 +523,11 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
   const plain = x => x.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^\u0621-\u064aa-z0-9 ]/gi, '').toLowerCase();
 
   /* الخطوة 1: قائمة مرتبة بالحجم ثم النوع ثم النجوم */
+  /* ملف المكنوز للرفع: المنتجات الجديدة وما حفظته الإدارة. تعديل الموظف المؤقت على سعر أو اسم ما يدخل فيه */
+  const mineNew = p => !!p.own && !SEED.some(o => o.id === p.id), ship = () => Object.values(mine).filter(m => m.pub || mineNew(m));
+  function fileText() { let list = [...SEED]; for (const m of ship()) { const i = list.findIndex(x => x.id === m.id); if (m.gone) list = list.filter(x => x.id !== m.id); else if (i >= 0) list[i] = bare(m); else list.push(bare(m)); } return bundle(list, look); }
   function list() {
+    if (self.cardSheet) cardSheet.strip($('pickStep'), ship().length + (lookDirty() ? 1 : 0), () => ['products.json', fileText()]);
     const picked = st.sel.map(id => { const p = get(id), b = el('button', { type: 'button', className: 'row' }, el('i', { textContent: '✓' }), el('span', {}, el('b', { textContent: p.ar || 'منتج جديد' }), el('small', { textContent: sub(p) })), el('em', { textContent: 'إلغاء' })); b.dataset.id = id; b.setAttribute('aria-label', 'إلغاء ' + title(p)); return b; });
     $('chosen').hidden = !picked.length; $('chosen').classList.remove('look');
     const one = picked.length === 1, free = !one ? [] : [el('div', { className: 'free' }, el('span', { textContent: st.fill ? 'مكرر في الورقة كاملة' : `المكان ${st.low ? 'الفوقي' : 'التحتي'} خالٍ` }), el('button', { type: 'button', id: 'fill', textContent: st.fill ? 'خله خالي' : 'كرّر نفس المنتج' }))];
@@ -549,7 +540,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
       groups.set(g, [...(groups.get(g) || []), p]);
     }
     { const of = dealList().filter(p => words.length ? words.every(w => plain('عرض ' + p.ar).includes(w)) : st.size === 'o'); if (of.length) groups.set('عروض المكنوز', of); }
-    $('addP').textContent = st.size === 'o' ? '+ أضف عرض جديد' : '+ أضف منتج جديد';
+    $('addP').textContent = st.size === 'o' ? '+ أضف عروض جديدة' : '+ أضف منتجات جديدة';
     const out = []; for (const [g, ps] of groups) { out.push(el('h2', { textContent: g })); for (const p of ps) {
       const at = st.sel.indexOf(p.id), b = el('button', { type: 'button', className: 'row' }, el('i', { textContent: at < 0 ? '+' : '✓' }), el('span', {}, el('b', { textContent: p.ar || 'منتج جديد' }), el('small', { textContent: p.offer ? (p.was ? 'قبل العرض ' + p.was + ' ريال' : '') : [p.st ? starAr(p.st) : '', words.length || st.size === 'd' ? weight(p) : ''].filter(Boolean).join('، ') })), el('em', { textContent: at >= 0 ? 'مختار، إلغاء' : cost(p) }));
       b.dataset.id = p.id; b.setAttribute('aria-pressed', at >= 0); out.push(b); } }
@@ -590,10 +581,9 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
     $('maknooz').classList.toggle('empty', !st.sel.length); const c = $('page').getContext('2d'), res = sheet(c, 6), one = st.step === 2 && get(solo); $('page').hidden = !!one; $('solo').hidden = !one;
     if (one) { const v = $('solo'), w = one.offer ? 1088 : 1120, h = one.offer ? 544 : 640; if (v.width !== w) Object.assign(v, { width: w, height: h }); one.offer ? deck().raw(v.getContext('2d'), 8, one) : card(v.getContext('2d'), 0, 0, 8, one); if ($('pk-' + solo)) $('pk-' + solo).textContent = title(one); }
     st.sel.forEach((id, i) => { const p = get(id), q = res[[0, 1, 2, 3].findIndex(x => slot(x) === i)], o = SEED.find(x => x.id === id); if (!$('h-' + id)) return;
-      $('h-' + id).textContent = title(p); if (p.offer) { $('note-' + id).textContent = deck().wrong(p) && num(p.price) ? 'السعر قبل العرض لازم يكون أعلى من السعر الحالي.' : q.small ? 'النص طويل وخطه صار صغيرًا. اختصره.' : ''; return; }
+      $('h-' + id).textContent = title(p); if (p.offer) { $('note-' + id).textContent = lack(p).length ? `ناقص: ${lack(p).join('، ')}. تقدر تطبع عادي.` : deck().wrong(p) && num(p.price) ? 'السعر قبل العرض لازم يكون أعلى من السعر الحالي.' : q.small ? 'النص طويل وخطه صار صغيرًا. اختصره.' : ''; return; }
       $('old-' + id).hidden = !o || FIELDS.every(k => String(o[k]) === String(p[k]));
-      $('note-' + id).textContent = q.bad ? 'الاسم طويل ولا يكفيه مكان البطاقة. اختصره قليلًا.' : num(p.n) && p.each && p.box && num(p.box) < num(p.each) ? 'سعر الكرتون أقل من سعر الحبة، تأكد منه.' : num(p.n) && p.each && num(p.box) > num(p.each) * num(p.n) ? 'سعر الكرتون أغلى من شراء الحبات منفردة، تأكد منه.' : ''; });
-    $('side' + (st.side || 2)).checked = true; $('dup').hidden = st.side === 1; $('print').textContent = st.side === 1 ? 'طباعة' : 'اطبع الوجه';
+      $('note-' + id).textContent = lack(p).length ? `ناقص: ${lack(p).join('، ')}. تقدر تطبع عادي.` : q.bad ? 'الاسم طويل ولا يكفيه مكان البطاقة. اختصره قليلًا.' : num(p.n) && p.each && p.box && num(p.box) < num(p.each) ? 'سعر الكرتون أقل من سعر الحبة، تأكد منه.' : num(p.n) && p.each && num(p.box) > num(p.each) * num(p.n) ? 'سعر الكرتون أغلى من شراء الحبات منفردة، تأكد منه.' : ''; });
     $('next').textContent = st.sel.length ? `التالي (${st.sel.length} من 2)` : 'اختر منتجًا أولًا'; $('next').disabled = !st.sel.length;
     store('boards2.sheet', st);
   }
@@ -628,7 +618,6 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
     const x = e.target, k = x.dataset.k;
     if (x.name === 'size') { st.size = x.value; $('q').value = ''; list(); draw(); return; }
     if (x.id === 'q') return list();
-    if (x.name === 'side') { st.side = +x.value; return draw(); }
     if (!k) return; let p = get(+x.dataset.id);
     if (k !== 'st') { p[k] = ['each', 'box', 'w', 'n', 'price', 'was', 'code'].includes(k) ? digits(x.value) : x.value; if (p.offer) return draw();
       if (k === 'en') typedEn.add(p.id); if (k === 'ar') { if (p.own && !SEED.some(o => o.id === p.id)) p.cat = p.ar.includes('ضميد') || st.size === 'd' ? 'ضميد' : 'مكنوز'; if (!typedEn.has(p.id)) { p.en = guess(p.ar); if ($('en-' + p.id)) $('en-' + p.id).value = p.en; } }
@@ -645,10 +634,16 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
   $('edit').addEventListener('toggle', e => { if (e.target.id?.startsWith('more-')) moreOn[e.target.id.slice(5)] = e.target.open; }, true);
   /* منتج جديد للموظف: يبقى على جهازه، ويصل للكل إذا اعتمدته الإدارة */
   $('addP').addEventListener('click', () => {
-    if (st.sel.length === 2) return say('الورقة فيها منتجين. ألغِ واحدًا أول.'); let p;
-    if (st.size === 'o') { if (!deck()) return say('العروض ما تحمّلت. حدّث الصفحة.'); p = { id: --neg, offer: 1, cat: 'big', code: '', ar: '', en: '', price: '', was: '', unit: '-' }; p.look = deck().base(p); deals.unshift(p); }
-    else { const [w, u, n] = WEIGHTS[st.size] || WEIGHTS.k; p = { id: Date.now(), own: 1, cat: st.size === 'd' ? 'ضميد' : 'مكنوز', ar: '', en: '', st: 0, each: '', box: '', w, u, n }; lib.unshift(p); save(p); }
-    put1(p.id); go(2, p.id); $('ar-' + p.id).focus();
+    if (st.size === 'o') { const f = self.cardSheet?.adders.offers; return f ? f('big', () => { list(); draw(); }) : say('العروض ما تحمّلت. حدّث الصفحة.'); }
+    const test = SIZES.find(x => x[0] === st.size), dam = st.size === 'd', [w, u, n] = WEIGHTS[st.size] || ['1', 'kg', ''], of = () => lib.filter(p => mineNew(p) && test[2](p)), d1 = { ltr: 1, num: 1 };
+    cardSheet.addMany({ title: `منتجات جديدة في ${dam ? 'الضميد' : 'المكنوز، ' + test[1]}`, list: of, file: () => ['products.json', fileText()], blank: () => ({ ar: '', en: '', st: '0', w, u, n, each: '', box: '' }),
+      fields: [['ar', 'الاسم بالعربي', { wide: 1 }], ['en', 'الاسم بالإنجليزي، راجعه', { wide: 1, ltr: 1 }], ['each', 'سعر الحبة', d1], ['box', 'سعر الكرتون', d1], ['st', 'الفئة', { sel: [['0', 'بدون نجوم'], ...[2, 3, 4, 5, 6].map(k => [String(k), k + ' نجوم'])] }], ['n', 'العدد في الكرتون', d1], ['w', 'الوزن', d1], ['u', 'الوحدة', { sel: [['g', 'جرام'], ['kg', 'كيلو']] }]],
+      auto: (m, k, done) => { if (k === 'ar' && !m.typed) { m.en = guess(m.ar); done(); } if (k === 'en') m.typed = !!m.en.trim(); },
+      save: rows => {
+        const old = of(), ids = new Set(rows.map(r => r.id)); for (const p of old) if (!ids.has(p.id)) { delete mine[p.id]; lib = lib.filter(x => x !== p); drop(p.id); } store('boards2.edits', mine);
+        rows.forEach(({ typed, ...r }, i) => { r = { ...r, st: +r.st || 0, ar: r.ar.trim(), en: r.en.trim() }; let p = r.id && get(r.id); if (p) Object.assign(p, r); else { p = { id: Date.now() + i, own: 1, cat: dam || r.ar.includes('ضميد') ? 'ضميد' : 'مكنوز', ...r }; lib.push(p); if (st.sel.length < 2) put1(p.id); } save(p); });
+        list(); draw(); const k = rows.filter(r => lack(r).length).length; return k ? `تنبيه: ${k === 1 ? 'منتج فيه حقل ناقص' : k + ' منتجات فيها حقول ناقصة'}.` : '';
+      } });
   });
   let sure = 0;
   $('edit').addEventListener('click', e => {
@@ -660,12 +655,9 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
       sure = 0; p.gone = 1; save(p); if (p.own) { delete mine[p.id]; store('boards2.edits', mine); } lib = lib.filter(x => x !== p); drop(p.id); show(); say('انحذف المنتج'); }
   });
 
-  function ready() {
-    for (const id of st.sel) { const p = get(id); if (p.offer) { const k = !p.ar.trim() ? 'ar' : !num(p.price) ? 'price' : deck().wrong(p) ? 'was' : ''; if (!k) continue; if (solo !== id) open1(id); $(k + '-' + id)?.focus(); say(k === 'ar' ? 'اكتب اسم العرض' : k === 'price' ? 'اكتب السعر الحالي' : 'السعر قبل العرض لازم يكون أعلى من السعر الحالي'); return false; }
-      const miss = !p.ar.trim() ? ['ar', 'اسم المنتج بالعربي'] : !p.en.trim() ? ['en', 'اسم المنتج بالإنجليزي'] : !num(p.each) ? ['each', 'سعر الحبة'] : num(p.n) && !num(p.box) ? ['box', 'سعر الكرتون'] : 0;
-      if (miss) { if (solo !== id) open1(id); const x = $(miss[0] + '-' + id), d = x?.closest('details'); if (d) d.open = true; x?.focus(); say('باقي ' + miss[1] + ' في ' + title(p)); return false; } }
-    return true;
-  }
+  /* الناقص تنبيه فقط، والطباعة تكمل */
+  const lack = p => p.offer ? [!p.ar.trim() && 'الاسم', !num(p.price) && 'السعر'].filter(Boolean) : [!p.ar.trim() && 'الاسم', !p.en.trim() && 'الإنجليزي', !num(p.each) && 'سعر الحبة', num(p.n) && !num(p.box) && 'سعر الكرتون'].filter(Boolean);
+  function ready() { const tip = st.sel.map(get).filter(p => lack(p).length).map(p => `${title(p)} ناقصه ${lack(p).join(' و')}`); if (tip.length) say('تنبيه فقط: ' + tip.join('، و') + '.'); return st.sel.length > 0; }
   /* ورقة A4 بدقة 300 نقطة */
   const jpeg = () => { const c = document.createElement('canvas'); c.width = 3508; c.height = 2480; sheet(c.getContext('2d'), 3508 / 297); return new Promise(r => c.toBlob(r, 'image/jpeg', .94)); };
   async function pdf() {
@@ -683,11 +675,9 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
   $('print').addEventListener('click', async () => {
     if (!ready()) return;
     if (inClaude) return say('هذه معاينة. الطباعة المباشرة تشتغل بعد رفع الصفحة على GitHub، واستخدم الآن زر PDF.');
-    job = null; await run(); if (st.side !== 1) { $('flip').open || $('flip').showModal(); $('back').focus(); }
+    await run();
   });
   async function run() { const i = $('paper').firstElementChild, u = URL.createObjectURL(await jpeg()); i.src = u; await i.decode(); print(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
-  let job = null; const side = b => job ? job(b) : run();
-  $('back').addEventListener('click', () => side(true)); $('again').addEventListener('click', () => side(false)); $('done').addEventListener('click', () => $('flip').close());
   $('pdf').addEventListener('click', async () => {
     if (!ready()) return;
     const name = 'لوحة ' + st.sel.map(id => get(id).ar.trim()).join(' و').replace(/[^\p{L}\p{N} ]/gu, '') + '.pdf', b = await pdf();
@@ -728,7 +718,6 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
       el('div', { className: 'fix' }, el('span', { textContent: p.look ? 'له تنسيق خاص' : 'على التنسيق العام' }), btn('التنسيق', '', () => openLook(p.id))));
     f.addEventListener('submit', e => {
       e.preventDefault(); const each = digits($('aeach-' + p.id).value), box = num(p.n) ? digits($('abox-' + p.id).value) : p.box;
-      if (!(num(each) > 0) || (num(p.n) && !(num(box) > 0))) return say('اكتب السعر رقمًا أكبر من صفر');
       p.each = each; p.box = box; save(p); load(SEED); show(); const now = get(p.id); changes(); row.replaceWith(priceRow(now)); say(`انحفظ سعر ${title(now)}: ${cost(now)}`);
     });
     const row = el('details', { className: 'pr' }, el('summary', {}, el('span', { textContent: p.ar }, ), tag), f); row.querySelector('span').append(el('small', { textContent: [p.st ? starAr(p.st) : '', weight(p)].filter(Boolean).join('، ') }));
@@ -770,7 +759,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
   $('out').addEventListener('click', () => { hub.flush(); admin = false; $('adm').close(); panel(); show(); });
   $('newP').addEventListener('submit', e => {
     e.preventDefault(); const v = n => document.querySelector(`input[name=${n}]:checked`).value, k = v('nW'), [w, u, n] = WEIGHTS[k], ar = $('nAr').value.trim().replace(/\s+/g, ' '), en = $('nEn').value.trim().replace(/\s+/g, ' '), stars = +v('nS');
-    if (!ar || !en) return say('اكتب الاسم بالعربي والإنجليزي');
+    if (!ar) return say('اكتب اسم المنتج');
     if (lib.some(p => plain(p.ar) === plain(ar) && p.w === w && p.u === u && p.st === stars)) return say('هذا الصنف موجود بنفس الوزن والفئة');
     const p = { id: Date.now(), own: 1, cat: ar.includes('ضميد') ? 'ضميد' : 'مكنوز', ar, en, st: stars, each: digits($('nEach').value), box: digits($('nBox').value), w, u, n };
     const i = lib.findLastIndex(x => x.ar === ar && x.w === w && x.u === u); i < 0 ? lib.push(p) : lib.splice(i + 1, 0, p); save(p);
@@ -781,7 +770,6 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
     const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click();
   }
   $('publish').addEventListener('click', () => {
-    const bad = lib.find(p => !p.ar.trim() || !p.en.trim()); if (bad) return say('فيه صنف اسمه ناقص');
     const out = lib.map(bare);
     give('products.json', new Blob([bundle(out, look)], { type: 'application/json' })).catch(e => e?.code !== 'declined' && say('ما نزل الملف، جرّب مرة ثانية'));
   });
@@ -796,7 +784,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
   addEventListener('hashchange', route); route();
   self.boards = { pdf };
   /* أدوات مشتركة لبقية الأقسام */
-  self.kit = { $, el, say, read, store, digits, num, give, inClaude, btn, plain, FONT, check: async v => await seal(v.trim()) === HASH, get admin() { return admin; }, set admin(v) { admin = v; panel(); show(); }, printer: f => job = f };
+  self.kit = { $, el, say, read, store, digits, num, give, inClaude, btn, plain, FONT, check: async v => await seal(v.trim()) === HASH, get admin() { return admin; }, set admin(v) { admin = v; panel(); show(); } };
   bg.src = 'assets/board.png';
   let seen = '';
   const pull = () => hub.read('products.json').then(t => { if (t === seen) return false; const d = JSON.parse(t); setLook(d.look); load(d.items); seen = t; return true; });

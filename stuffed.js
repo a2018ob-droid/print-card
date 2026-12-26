@@ -10,7 +10,7 @@
   /* الورقة: ثمانية أماكن، كل مكان رقم منتج أو فارغ */
   let items = [], slots = Array(MAX).fill(0), step = 1, uid = 0;
   /* sel: مكان البطاقة المختارة للتعديل، tab: ع عربي، E إنجليزي، P السعر. look: التنسيق الذي تبدأ به كل بطاقة */
-  let cur = null, sel = -1, tab2 = 'ar', drag = null, moving = false, styling = false; const PLAIN = { ag: 0, as: 1, eg: 0, es: 1, pg: 0 }; let look = { ...PLAIN };
+  let cur = null, sel = -1, tab2 = 'ar', drag = null, moving = false, styling = false, away = false; const PLAIN = { ag: 0, as: 1, eg: 0, es: 1, pg: 0 }; let look = { ...PLAIN };
   const T = id => data.types.find(t => t.id === id), learned = read('stuffed.words', {});
 
   /* البطاقة مرسومة من جديد بخطوط وأشكال حادة، بدل صورة القالب القديمة 269×193 */
@@ -49,7 +49,7 @@
       if (worst < .06) break;
     }
     c.textAlign = 'center'; for (const l of L) { if (l.z < 6.3) small = true; c.direction = l.rtl ? 'rtl' : 'ltr'; l.rows.forEach((r, i) => put(r, W / 2, l.y - l.half + i * l.step, l.z, l.wt)); }
-    const t = T(p.t) || {}, side = 14 - m.pg; c.direction = 'ltr'; c.textAlign = 'left'; put(t.unit || '1KG', side, 46.3, 10.5, 700); c.textAlign = 'right'; put((t.price || '') + ' S.R', W - side, 46.3, 10.5, 700);
+    const t = T(p.t) || {}, side = 14 - m.pg; c.direction = 'ltr'; c.textAlign = 'left'; put(t.unit || '1KG', side, 46.3, 10.5, 700); c.textAlign = 'right'; if (t.price) put(t.price + ' S.R', W - side, 46.3, 10.5, 700);
     c.restore(); return small;
   }
   const item = id => items.find(p => p.id === id), count = id => slots.filter(s => s === id).length;
@@ -58,6 +58,7 @@
   const box = (i, back, id) => { const g = live(item(id)), [x, y0] = at(i, back), tall = items.some(p => live(p)?.H > 62), y = tall ? 2.85 + (i >> 1) * 72.9 + (72.1 - H) / 2 : y0; return g ? [...cardSheet.seat(x > 90, y, H, g), g.W, g.H] : [x, y, W, H]; };
   const paint = (c, x, y, k, p) => { if (!p.guest) return card(c, x, y, k, p); const g = live(p); let small = false; if (g) { c.save(); c.translate(x, y); small = !!g.paint(c, k, p.mod); c.restore(); } return small; };
   const o = { W, H, get slots() { return slots; }, size: id => box(0, false, id).slice(2), at: box, paint: (c, k, id) => paint(c, 0, 0, k, item(id)) };
+  const lack = p => [!p.ar.trim() && 'الاسم', !p.en.trim() && 'الاسم الإنجليزي', p.far.trim() && !p.fen.trim() && 'ترجمة الحشوة'].filter(Boolean);
   const bad = p => p.miss?.length || !p.ar.trim() || !p.en.trim() || (p.far.trim() && !p.fen.trim());
   function draw() {
     const c = $('sPage').getContext('2d'), k = 6, two = step === 2 && items.length > 0; c.fillStyle = '#fff'; c.fillRect(0, 0, 1260, 1782);
@@ -71,13 +72,12 @@
     const p = item(slots[sel]);
     if (two && p && $('sCard')) {
       const small = paint($('sCard').getContext('2d'), 0, 0, 10, p);
-      $('sNote').textContent = [p.miss?.length ? `ما عرفت ترجمة: ${p.miss.join('، ')}. راجع الإنجليزي.` : '', small ? 'النص طويل وخطه صار صغيرًا. اختصره حتى يطلع واضحًا.' : ''].filter(Boolean).join(' ');
+      $('sNote').textContent = [!p.guest && lack(p).length ? `ناقص: ${lack(p).join('، ')}. تقدر تطبع عادي.` : '', p.miss?.length ? `ما عرفت ترجمة: ${p.miss.join('، ')}. راجع الإنجليزي.` : '', small ? 'النص طويل وخطه صار صغيرًا. اختصره حتى يطلع واضحًا.' : ''].filter(Boolean).join(' ');
     }
     const used = slots.filter(Boolean).length;
     $('sNext').textContent = used ? `خلصت، عدّل واطبع (${used} من ${MAX})` : 'اختر صنفًا أولًا'; $('sNext').disabled = !used;
     $('sPick').hidden = $('sNext').hidden = two; $('sEdit').hidden = $('sPrint').hidden = $('sPdf').hidden = $('sSave').hidden = !two; $('stuffed').classList.toggle('editing', two);
     $('sT1').setAttribute('aria-selected', !two); $('sT2').setAttribute('aria-selected', two); $('sLock').textContent = kit.admin ? 'مفتوحة' : 'الإدارة';
-    $('sPrint').textContent = $('sSide2').checked ? 'اطبع الوجه' : 'طباعة';
     $('sTip').textContent = moving ? 'اضغط المكان الجديد في الورقة' : 'اضغط البطاقة لتعديلها، أو اسحبها لتغيير مكانها';
   }
   const shut = n => { const enter = n === 2 && step !== 2; step = n; moving = false; if (n === 2) { if (enter || !slots[sel]) sel = slots.findIndex(Boolean); edit(); }   // التعديل يبدأ من أول بطاقة فوق
@@ -101,10 +101,28 @@
 
   /* الخطوة 1 */
   const key = p => p.src || p.t + '|' + plain(p.far), has = k => items.find(p => key(p) === k);
+  /* حشوات جديدة بأي عدد للصنف المفتوح */
+  const isNew = f => !saved?.fills.some(o => o.id === f.id);
+  function addNew() {
+    const t = T(type), of = () => data.fills.filter(f => f.t === t.id && isNew(f)); let n0 = 0;
+    cardSheet.addMany({ title: `حشوات جديدة في ${t.ar}`, list: of, file: () => ['stuffed.json', pack2(data)], blank: () => ({ key: 'many' + ++n0, ar: '', en: '' }), fields: [['ar', 'الحشوة أو المكسرات بالعربي', { wide: 1 }], ['en', 'الترجمة بالإنجليزي، راجعها', { wide: 1, ltr: 1 }]],
+      auto: (m, k, done) => { const q = m.key || m.id; if (k === 'ar') translate(m.ar, q, en => { m.en = en; done(); }); else cancel(q); },
+      save: rows => {
+        const old = of(), ids = new Set(rows.map(r => r.id)), tidy = v => v.trim().replace(/\s+/g, ' '); let twice = 0; data.fills = data.fills.filter(f => !old.includes(f) || ids.has(f.id));
+        rows.forEach(({ key, ...r }, n) => { const v = { ...r, t: t.id, ar: tidy(r.ar), en: tidy(r.en) }, at = data.fills.findIndex(f => f.id === r.id); cancel(key || r.id); if (at >= 0) { data.fills[at] = v; for (const p of items) if (p.src === r.id) Object.assign(p, { far: v.ar, fen: v.en }); return; }
+          if (data.fills.some(f => f.t === t.id && !f.tar && plain(f.ar) === plain(v.ar))) return twice++; const f = { id: 'n' + Date.now() + '-' + n, ...v }; data.fills.push(f); if (slots.includes(0)) { const p = { id: ++uid, ...fromFill(f) }; items.push(p); slots[slots.indexOf(0)] = p.id; } });
+        for (const p of [...items]) if (p.src && !p.guest && !data.fills.some(f => f.id === p.src)) { items = items.filter(x => x !== p); slots = slots.map(s => s === p.id ? 0 : s); } if (!slots[sel]) sel = slots.findIndex(Boolean);
+        keep(); const no = rows.filter(r => !r.en.trim()).length; return [no && `تنبيه: ${no} بدون ترجمة.`, twice && `${twice} موجودة من قبل.`].filter(Boolean).join(' ');
+      } });
+  }
+  $('sMany').addEventListener('click', addNew);
+  const pending = () => !saved ? 0 : ['types', 'fills', 'sheets'].reduce((n, k) => n + data[k].filter(x => !eq(saved[k].find(o => o.id === x.id), x)).length + saved[k].filter(o => !data[k].some(x => x.id === o.id)).length, 0);
   function pick() {
+    cardSheet.strip($('sPick'), pending(), () => ['stuffed.json', pack2(data)]);
     $('sTypes').replaceChildren(...data.types.map(t => { const n = slots.filter(id => item(id)?.t === t.id).length, b = el('button', { type: 'button', onclick: () => { type = t.id; $('sq').value = ''; pick(); $('sFill').scrollIntoView({ block: 'start' }); } }, el('span', { textContent: t.ar }), el('b', { textContent: t.price + ' ريال' + (n ? `، ✓ ${n} في الورقة` : '') })); b.setAttribute('aria-pressed', t.id === type); return b; }));
     const more = cardSheet.others('stuffed'), t = T(type) || more.find(g => g.key === type); $('sFill').hidden = !t; if (t) fills();
-    $('sMore').replaceChildren(...more.map(g => { const n = slots.filter(id => g.list.some(x => x.src === item(id)?.src)).length, b = btn(g.name + (n ? `، ✓ ${n}` : ''), '', () => { type = g.key; $('sq').value = ''; pick(); $('sFill').scrollIntoView({ block: 'start' }); }); b.setAttribute('aria-pressed', g.key === type); return b; }));
+    if (more.some(g => g.key === type)) away = true;
+    $('sMore').replaceChildren(cardSheet.moreBtn(away, slots.filter(id => id && item(id)?.guest).length, () => { away = !away; if (!away && !T(type)) type = null; pick(); $('sMore').querySelector('.moreT').focus({ preventScroll: true }); }), ...(away ? more : []).map(g => { const n = slots.filter(id => g.list.some(x => x.src === item(id)?.src)).length, b = btn(g.name + (n ? `، ✓ ${n}` : ''), '', () => { type = g.key; $('sq').value = ''; pick(); $('sFill').scrollIntoView({ block: 'start' }); }); b.setAttribute('aria-pressed', g.key === type); return b; }));
     $('sSheets').hidden = !data.sheets.length;
     $('sSheetList').replaceChildren(...data.sheets.map(x => { const n = x.cells.filter(id => id && (data.fills.some(f => f.id === id) || cardSheet.guest(id))).length, b = el('button', { type: 'button', className: 'row', onclick: () => {
       if (items.length && !b.dataset.y) { b.dataset.y = 1; b.querySelector('em').textContent = 'تستبدل الورقة؟ اضغط ثانية'; return; } open(x); } }, el('i', { textContent: '▤' }), el('span', {}, el('b', { textContent: x.name }), el('small', { textContent: n + ' بطاقات' })), el('em', { textContent: x.id === cur ? 'مفتوحة' : 'افتح واطبع' })); return b; }));
@@ -120,8 +138,8 @@
     const v = $('sq').value.trim(), words = plain(v).split(' ').filter(Boolean), t = T(type), mine = data.fills.filter(f => f.t === type), ok = x => words.every(w => plain(x).includes(w)), more = cardSheet.others('stuffed').find(g => g.key === type);
     const own = items.filter(p => p.t === type && !p.src), hit = mine.filter(f => ok((f.tar || '') + ' ' + f.ar));
     $('sq').placeholder = more ? 'ابحث بالاسم أو الكود' : 'اكتب حشوة جديدة أو ابحث';
-    if (more) { $('sqL').textContent = `ابحث في ${more.name}`; $('sNew').hidden = true; const hit = more.list.filter(x => ok(x.find)); return $('sList').replaceChildren(...(hit.length ? hit.map(x => row(x.src, x.title, () => add(visitor(x.src)), x.price)) : [el('h2', { textContent: 'ما لقينا بطاقة بهذا الاسم.' })])); }
-    $('sqL').textContent = `الحشوة أو نوع المكسرات في ${t.ar}`; $('sNew').textContent = v ? `أضف «${v}»` : 'أضف بدون حشوة'; $('sNew').hidden = !v && (!!has(type + '|') || mine.some(f => !f.ar && !f.tar));
+    if (more) { $('sqL').textContent = `ابحث في ${more.name}`; $('sNew').hidden = $('sMany').hidden = true; const hit = more.list.filter(x => ok(x.find)); return $('sList').replaceChildren(...(hit.length ? hit.map(x => row(x.src, x.title, () => add(visitor(x.src)), x.price)) : [el('h2', { textContent: 'ما لقينا بطاقة بهذا الاسم.' })])); }
+    $('sMany').hidden = false; $('sqL').textContent = `الحشوة أو نوع المكسرات في ${t.ar}`; $('sNew').textContent = v ? `أضف «${v}»` : 'أضف بدون حشوة'; $('sNew').hidden = !v && (!!has(type + '|') || mine.some(f => !f.ar && !f.tar));
     function row(k, name, put, price = t.price) { const on = has(k), b = el('button', { type: 'button', className: 'row', onclick: () => { on ? remove(on) : put(); const y = b.getBoundingClientRect().top, top = b.dataset.k; pick(); draw(); const now = [...$('sList').querySelectorAll('.row')].find(x => x.dataset.k === top); if (now) { now.focus({ preventScroll: true }); scrollBy({ top: now.getBoundingClientRect().top - y, behavior: 'instant' }); } } }, el('i', { textContent: on ? '✓' : '+' }), el('span', {}, el('b', { textContent: name })), el('em', { textContent: on ? 'مختار، إلغاء' : price + ' ريال' }));   // القائمة: العربي والسعر فقط، والباقي في التعديل
       b.dataset.k = k; b.setAttribute('aria-pressed', !!on); return b; }
     $('sList').replaceChildren(...own.map(p => row(key(p), p.far || 'بدون حشوة', () => {})), ...(mine.length ? [el('h2', { textContent: hit.length ? 'حشوات جاهزة، اختر أكثر من واحدة' : 'ما فيه حشوة جاهزة بهذا الاسم. اضغط زر الإضافة فوق.' })] : []),
@@ -178,24 +196,24 @@
   });
   page.addEventListener('keydown', e => { const n = { ArrowRight: -1, ArrowUp: -2, ArrowLeft: 1, ArrowDown: 2 }[e.key]; if (step !== 2 || !n) return; e.preventDefault(); for (let i = sel + n; i >= 0 && i < MAX; i += n) if (slots[i]) { sel = i; edit(); draw(); break; } });
   $('sT1').addEventListener('click', () => shut(1)); for (const b of ['sT2', 'sNext']) $(b).addEventListener('click', () => items.length ? shut(2) : say('اختر صنفًا أولًا'));
-  $('sForm').addEventListener('submit', e => e.preventDefault()); $('sForm').addEventListener('change', e => { if (e.target.name === 'sSide') draw(); });
+  $('sForm').addEventListener('submit', e => e.preventDefault());
 
   /* الطباعة: كل بطاقة صورة مستقلة 600 نقطة في البوصة وبدون ضغط يشوّه الحروف */
-  const ready = () => { const p0 = items.length; items = items.filter(alive); if (items.length !== p0) { slots = slots.map(s => item(s) ? s : 0); if (!slots[sel]) sel = slots.findIndex(Boolean); if (!items.length) { shut(1); return false; } edit(); draw(); say('انحذفت بطاقة من قسمها. راجع الورقة قبل الطباعة.'); return false; } const p = items.find(p => !p.ar.trim() || !p.en.trim() || (p.far.trim() && !p.fen.trim())); if (p) { say(`باقي نص ناقص في ${p.ar || 'منتج'}${p.far ? '، ' + p.far : ''}`); sel = slots.indexOf(p.id); edit(); draw(); $(!p.ar.trim() ? 'e-ar' : !p.en.trim() ? 'e-en' : 'e-fen')?.focus(); } return !p; };
+  const ready = () => { const p0 = items.length; items = items.filter(alive); if (items.length !== p0) { slots = slots.map(s => item(s) ? s : 0); if (!slots[sel]) sel = slots.findIndex(Boolean); if (!items.length) { shut(1); return false; } edit(); draw(); say('انحذفت بطاقة من قسمها. راجع الورقة قبل الطباعة.'); return false; } const p = items.filter(p => !p.guest && lack(p).length); if (p.length) say(`تنبيه فقط: ${[p[0].ar, p[0].far].filter(Boolean).join('، ') || 'منتج'} ناقصه ${lack(p[0]).join(' و')}${p.length > 1 ? `، و${p.length - 1} غيره` : ''}.`); return true; };
   $('sPrint').addEventListener('click', async () => {
     if (!ready()) return; if (kit.inClaude) return say('هذه معاينة. الطباعة المباشرة تشتغل بعد رفع الصفحة على GitHub، واستخدم الآن زر PDF.');
-    const run = b => cardSheet.print(o, b); kit.printer(run); await run(false); if ($('sSide2').checked) { $('flip').open || $('flip').showModal(); $('back').focus(); }
+    await cardSheet.print(o, false);
   });
   addEventListener('section', () => { document.body.classList.remove('cards'); $('pg').textContent = ''; });
   $('sPdf').addEventListener('click', async () => {
     if (!ready()) return;
     try {
-      await cardSheet.send(o, $('sSide2').checked, 'تمور محشية.pdf');
+      await cardSheet.send(o, false, 'تمور محشية.pdf');
     } catch (e) { if (e?.name !== 'AbortError' && e?.code !== 'declined') say('ما انحفظ الملف، جرّب مرة ثانية'); }
   });
 
   /* الإدارة: التعديل يبقى على هذا الجهاز حتى يُرفع stuffed.json الجديد */
-  const keep = () => { store('stuffed.draft', { file, data }); hub.queue('stuffed.json'); changed(); pick(); if (step === 2) edit(); draw(); };
+  const keep = () => { store('stuffed.draft', { file, data }); if (kit.admin || !hub.on) hub.queue('stuffed.json'); changed(); pick(); if (step === 2) edit(); draw(); };
   function changed() {
     const same = !saved || JSON.stringify(saved) === JSON.stringify(data), out = [];
     if (!same) { for (const t of data.types) { const o = saved.types.find(x => x.id === t.id); if (!o) out.push('صنف جديد: ' + t.ar); else if (o.price !== t.price) out.push(`${t.ar}: كان ${o.price}، صار ${t.price}`); } for (const o of saved.types) if (!T(o.id)) out.push('محذوف: ' + o.ar);
@@ -208,10 +226,10 @@
   function typeRow(t, open) {
     const id = 'p' + t.id, price = el('input', { id, value: t.price, inputMode: 'decimal', dir: 'ltr' });
     const f = el('form', { autocomplete: 'off' }, el('div', {}, el('label', { htmlFor: id, textContent: 'السعر' }), price), el('div', { className: 'two' }, btn('احفظ السعر', 'go2', null, 'submit'), sure('احذف الصنف', 'del', () => { data.types = data.types.filter(x => x !== t); data.fills = data.fills.filter(x => x.t !== t.id); const gone = items.filter(p => p.t === t.id).map(p => p.id); items = items.filter(p => p.t !== t.id); slots = slots.map(s => gone.includes(s) ? 0 : s); if (!slots[sel]) sel = slots.findIndex(Boolean); if (!items.length) step = 1; if (type === t.id) type = null; keep(); panel(); say('انحذف: ' + t.ar); })));
-    f.addEventListener('submit', e => { e.preventDefault(); const v = digits(price.value); if (!(num(v) > 0)) return say('اكتب السعر رقمًا أكبر من صفر'); t.price = v; keep(); redo(); say(`انحفظ سعر ${t.ar}: ${v} ريال`); });
+    f.addEventListener('submit', e => { e.preventDefault(); const v = digits(price.value); t.price = v; keep(); redo(); say(num(v) > 0 ? `انحفظ سعر ${t.ar}: ${v} ريال` : `انحفظ ${t.ar} بدون سعر. تنبيه فقط.`); });
     const ar = el('input', { id: 'fa' + t.id }), en = el('input', { id: 'fe' + t.id, dir: 'ltr' }), g = el('form', { autocomplete: 'off' }, el('div', {}, el('label', { htmlFor: ar.id, textContent: 'أضف حشوة جاهزة بالعربي' }), ar), el('div', {}, el('label', { htmlFor: en.id, textContent: 'الترجمة بالإنجليزي' }), en), btn('أضف الحشوة', 'go2', null, 'submit'));
     ar.addEventListener('input', () => translate(ar.value, ar.id, v => en.value = v)); en.addEventListener('input', () => cancel(ar.id));
-    g.addEventListener('submit', e => { e.preventDefault(); const a = ar.value.trim().replace(/\s+/g, ' '), b = en.value.trim(); if (!a || !b) return say('اكتب الحشوة بالعربي والإنجليزي'); if (data.fills.some(f => f.t === t.id && !f.tar && plain(f.ar) === plain(a))) return say('هذه الحشوة موجودة'); data.fills.push({ id: 'n' + Date.now(), t: t.id, ar: a, en: b }); cancel(ar.id); keep(); redo(); say('انضافت: ' + a); });
+    g.addEventListener('submit', e => { e.preventDefault(); const a = ar.value.trim().replace(/\s+/g, ' '), b = en.value.trim(); if (!a) return say('اكتب الحشوة بالعربي'); if (data.fills.some(f => f.t === t.id && !f.tar && plain(f.ar) === plain(a))) return say('هذه الحشوة موجودة'); data.fills.push({ id: 'n' + Date.now(), t: t.id, ar: a, en: b }); cancel(ar.id); keep(); redo(); say('انضافت: ' + a + (b ? '' : '. تنبيه: بدون ترجمة')); });
     const row = el('details', { className: 'pr', open: !!open }, el('summary', {}, el('span', { textContent: t.ar }), el('em', { textContent: t.price + ' ريال' })), f, g, ...data.fills.filter(x => x.t === t.id).map(x => el('div', { className: 'fl' }, el('span', { textContent: [x.tar, x.ar || 'بدون حشوة'].filter(Boolean).join('، ') }), sure('حذف', 'del', () => { data.fills = data.fills.filter(y => y !== x); keep(); redo(); }))));
     const redo = () => row.replaceWith(typeRow(t, true)); return row;
   }
@@ -225,8 +243,8 @@
   $('nTar').addEventListener('input', () => { const v = $('nTar').value.trim(), full = /محشي/.test(v), core = v.replace(/^(تمر|تمور)\s+/, '').replace(/\s*محشي(ة|ه)?\s*/, ' ').trim(), date = /^(تمر|تمور)(\s|$)/.test(v); translate(core, 'nTar', en => $('nTen').value = en && [full ? 'Stuffed' : '', en.replace(/(^| )[a-z]/g, x => x.toUpperCase()).replace(/ (With|And|Of|In) /g, x => x.toLowerCase()).replace(/( with .*)?$/, (_, w = '') => (date ? ' Dates' : '') + w)].filter(Boolean).join(' ')); }); $('nTen').addEventListener('input', () => cancel('nTar'));
   $('sNewT').addEventListener('submit', e => {
     e.preventDefault(); const ar = $('nTar').value.trim().replace(/\s+/g, ' '), en = $('nTen').value.trim(), price = digits($('nTp').value), unit = $('nTu').value.trim() || '1KG';
-    if (!ar || !en) return say('اكتب الاسم بالعربي والإنجليزي'); if (!(num(price) > 0)) return say('اكتب السعر رقمًا أكبر من صفر'); if (data.types.some(t => plain(t.ar) === plain(ar))) return say('هذا الصنف موجود');
-    cancel('nTar'); data.types.push({ id: 't' + Date.now(), ar, en, price, unit }); keep(); e.target.reset(); tab(1); panel(); $('sPrices').scrollTop = 1e6; say(`انضاف: ${ar}، ${price} ريال`);
+    if (!ar) return say('اكتب اسم الصنف'); if (data.types.some(t => plain(t.ar) === plain(ar))) return say('هذا الصنف موجود');
+    cancel('nTar'); data.types.push({ id: 't' + Date.now(), ar, en, price, unit }); keep(); e.target.reset(); tab(1); panel(); $('sPrices').scrollTop = 1e6; say(`انضاف: ${ar}` + (en && num(price) ? `، ${price} ريال` : '. تنبيه: فيه حقل ناقص'));
   });
   $('sUndo').addEventListener('click', () => { data = structuredClone(saved); items = items.filter(alive); slots = slots.map(s => item(s) ? s : 0); if (!slots[sel]) sel = slots.findIndex(Boolean); store('stuffed.draft', null); panel(); pick(); if (step === 2) edit(); draw(); say('رجعت الأصناف كما كانت'); });
   const pack2 = d => { const l = a => a.map(x => JSON.stringify(x)).join(',\n'); return `{"types":[\n${l(d.types)}\n],"fills":[\n${l(d.fills)}\n],"sheets":[\n${l(d.sheets)}\n]}\n`; };
@@ -268,7 +286,7 @@
     return out;
   }
   addEventListener('decks', () => { if (step === 1) { pick(); draw(); } });
-  function reset() { items.forEach(p => cancel(p.id)); items = []; slots = Array(MAX).fill(0); type = null; step = 1; cur = null; sel = -1; moving = styling = false; look = { ...PLAIN }; $('sq').value = ''; pick(); draw(); }
+  function reset() { items.forEach(p => cancel(p.id)); items = []; slots = Array(MAX).fill(0); type = null; away = false; step = 1; cur = null; sel = -1; moving = styling = false; look = { ...PLAIN }; $('sq').value = ''; pick(); draw(); }
   addEventListener('section', e => { if (e.detail === 'stuffed') reset(); });
   async function pull() {
     const t = await hub.read('stuffed.json'); if (t === file) return false;
@@ -284,7 +302,7 @@
     auto: (m, k, done) => { if (k === 'far') translate(m.far, 'g' + m.id, (en, miss) => { m.fen = en; m.miss = miss; done(); }); if (k === 'fen') { cancel('g' + m.id); m.miss = []; } },
     slides: () => [['العربي', ['ag', 'المسافة بين السطرين', -1.6, 2.4, 'أقرب', 'أبعد', .1], ['as', 'حجم الخط', .6, 1.6, 'أصغر', 'أكبر', .01]], ['الإنجليزي', ['eg', 'المسافة بين السطرين', -1.6, 2.4, 'أقرب', 'أبعد', .1], ['es', 'حجم الخط', .6, 1.6, 'أصغر', 'أكبر', .01]], ['السعر والكيلو', ['pg', 'المسافة بين السعر والكيلو', -9, 5, 'أقرب', 'أبعد', .5]]] };
   addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('dialog[open]')) pull().then(n => { if (n && !$('stuffed').hidden) say('تحدّثت الأصناف والأسعار'); }).catch(() => {}); });
-  self.stuffed = { pdf: () => cardSheet.pdf(o, $('sSide2').checked), back, online };
+  self.stuffed = { pdf: () => cardSheet.pdf(o, false), back, online };
   let sentData = null;
   const link = () => hub.register('stuffed.json', {
     dirty: () => !eq(data, saved),

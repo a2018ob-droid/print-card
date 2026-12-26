@@ -97,7 +97,37 @@ self.cardSheet = (() => {
   /* الأوراق المشتركة: كل قسم بطاقاته صغيرة يسجّل نفسه هنا، فتقدر الأقسام الثانية تضيف بطاقاته في ورقتها.
      deck = { W, H, groups() → [{ key, name, list: [{ id, title, price, find }] }]، get(id) → { title, price, from }، paint(c, k, id) }
      البطاقة الضيفة مرجعها «القسم:الرقم»، وتُرسم دائمًا بآخر نص وسعر وتنسيق محفوظ في قسمها */
-  const decks = {};
+  const decks = {}, adders = {}, many = n => n === 1 ? 'منتج واحد' : n === 2 ? 'منتجين' : n < 11 ? n + ' منتجات' : n + ' منتج';
+  /* ملف القسم بمنتجاته الجديدة: مشاركة إذا الجهاز يسمح، وإلا ينزل */
+  async function sendFile([name, text]) {
+    const b = new Blob([text], { type: 'application/json' }), f = new File([b], name, { type: b.type });
+    try { if (!kit.inClaude && matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f] }); else await kit.give(name, b); kit.say(`ملف ${name} جاهز. ارفعه على GitHub مكان القديم، ويظهر عند الكل.`); }
+    catch (e) { if (e?.name !== 'AbortError' && e?.code !== 'declined') kit.say('ما نزل الملف، جرّب مرة ثانية'); }
+  }
+  /* شريط فوق القائمة: فيه جديد محفوظ على هذا الجهاز فقط */
+  function strip(host, n, file) {
+    let s = host.querySelector(':scope>.newStrip'); if (!n || self.hub?.on) return s?.remove(); if (!s) host.prepend(s = el('div', { className: 'newStrip' }));
+    s.replaceChildren(el('span', { textContent: `عندك تعديل على ${many(n)} محفوظ على هذا الجهاز فقط.` }), kit.btn('أرسل ملف المنتجات', '', () => sendFile(file())));
+  }
+  /* نافذة «منتجات جديدة»: أي عدد من المنتجات، وما فيه حقل إلزامي.
+     cfg: title، fields: [مفتاح، اسم، {num, ltr, sel, wide}]، list(): الجديد المحفوظ على الجهاز، blank()، auto(m, k, done)، save(rows): تنبيه، file() */
+  const win = el('dialog', { id: 'newDlg' }); win.setAttribute('aria-labelledby', 'newT'); document.body.append(win);
+  function addMany(cfg) {
+    const rows = cfg.list().map(x => structuredClone(x)), empty = m => { const b = cfg.blank(); return !m.id && cfg.fields.every(([k]) => String(m[k] ?? '').trim() === String(b[k] ?? '').trim()); };
+    rows.push(cfg.blank()); const box = el('div', { className: 'newRows' });
+    const one = (m, n) => {
+      const ins = {}, fields = cfg.fields.map(([k, name, q = {}]) => { const i = q.sel ? el('select', {}, ...q.sel.map(([value, textContent]) => el('option', { value, textContent }))) : el('input', { autocomplete: 'off', placeholder: q.hint || '' }); i.id = `new-${k}-${n}`; i.value = m[k] ?? ''; if (q.ltr) i.dir = 'ltr'; if (q.num) i.inputMode = 'decimal'; ins[k] = i;
+        i.addEventListener('input', () => { m[k] = q.num ? kit.digits(i.value) : i.value; cfg.auto?.(m, k, () => { for (const x in ins) if (x !== k) ins[x].value = m[x] ?? ''; }); }); return el('div', { className: q.wide ? 'wide' : '' }, el('label', { htmlFor: i.id, textContent: name }), i); });
+      return el('section', { className: 'newRow' }, el('div', { className: 'head' }, el('h3', { textContent: m.id ? `${n + 1}. محفوظ على جهازك` : `${n + 1}. منتج جديد` }), kit.btn('شيله', 'del', () => { rows.splice(rows.indexOf(m), 1); if (!rows.length) rows.push(cfg.blank()); list(); })), el('div', { className: 'newF' }, ...fields));
+    };
+    const list = () => box.replaceChildren(...rows.map(one)), at = n => { const i = $(`new-${cfg.fields[0][0]}-${n}`); i?.closest('.newRow').scrollIntoView({ block: 'nearest' }); i?.focus({ preventScroll: true }); };
+    const save = async send => { const full = rows.filter(m => !empty(m)), had = cfg.list().length; if (!full.length && !had) { kit.say('اكتب منتجًا واحدًا على الأقل'); return at(0); } const warn = cfg.save(full); win.close(); kit.say([full.length ? `انحفظ ${many(full.length)} على هذا الجهاز.` : 'انشالت المنتجات الجديدة.', warn].filter(Boolean).join(' ')); if (send) await sendFile(cfg.file()); };
+    win.replaceChildren(el('h2', { id: 'newT', textContent: cfg.title }), el('p', { textContent: 'أضف أي عدد. ما فيه حقل إلزامي، والناقص يطلع لك كتنبيه فقط.' }), box, kit.btn('+ منتج ثاني', 'moreT', () => { rows.push(cfg.blank()); list(); at(rows.length - 1); }),
+      el('div', { className: 'newEnd' }, el('div', { className: 'two' }, kit.btn('احفظ', 'go2', () => save(false)), kit.btn('احفظ وأرسل الملف', '', () => save(true))), kit.btn('إلغاء', 'plainBtn', () => win.close())));
+    list(); win.showModal(); at(rows.length - 1);
+  }
+  /* زر «أضف صنف من قسم آخر»: يفتح أسماء الأقسام ويقفلها. n عدد المختار منها في الورقة */
+  function moreBtn(open, n, toggle) { const b = kit.btn('', 'moreT', toggle); b.append(el('b', { textContent: '+ أضف صنف من قسم آخر' + (n ? `، ✓ ${n}` : '') }), el('i', { textContent: '⌄' })); b.setAttribute('aria-expanded', open); return b; }
   function guest(src) { const i = String(src).indexOf(':'), n = String(src).slice(0, i), id = String(src).slice(i + 1), d = i > 0 && decks[n], x = d && d.get(id); return x ? { W: d.W, H: d.H, ...x, deck: d, id, paint: (c, k, m) => m ? d.raw(c, k, m) : d.paint(c, k, id) } : null; }
   const others = me => Object.entries(decks).filter(([n]) => n !== me).flatMap(([n, d]) => d.groups().map(g => ({ key: '@' + n + ':' + g.key, name: g.name, list: g.list.map(x => ({ ...x, src: n + ':' + x.id })) })));
   /* مكان البطاقة الضيفة: وسط عمودها ووسط صفها، والعريضتان جنب بعض ما تتداخلان */
@@ -116,5 +146,5 @@ self.cardSheet = (() => {
         el('div', { className: 'seg tabs' }, ...parts.map(([name], n) => { const b = kit.btn(name, '', () => { gst.tab = n; again(); }); b.setAttribute('aria-pressed', n === gst.tab); return b; })), ...parts[gst.tab].slice(1).map(v => slider('gx-l-' + v[0], v, k => m.look[k], (k, n) => { m.look[k] = n; touch(); }))),
       kit.btn('رجّع البطاقة مثل المحفوظة', '', () => { delete p.mod; p.miss = []; p.ar = g.title; p.en = '-'; again(); })];
   }
-  return { decks, guest, others, seat, guestEdit, styleBox, print, pdf, send, text, names, merge, eq, slider, lookPanel };
+  return { decks, guest, others, seat, guestEdit, moreBtn, adders, addMany, strip, sendFile, styleBox, print, pdf, send, text, names, merge, eq, slider, lookPanel };
 })();

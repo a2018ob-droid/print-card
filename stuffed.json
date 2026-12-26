@@ -41,7 +41,7 @@
 {"id":"f28","t":"sukkari","ar":"بالبريتزل وكريمة البندق","en":"With pretzels and hazelnut cream"},
 {"id":"f29","t":"sukkari","ar":"حشوة رافيلو","en":"Raffaello filling"},
 {"id":"f30","t":"sukkari","ar":"كريمة رد فيلفت & نودل وايت شوكلت","en":"Red velvet cream & white chocolate noodle"},
-{"id":"f31","t":"sukkari","ar":"كريمة المكسرات & نودل ميلك شوكلت","en":"Nut cream & milk chocolate noodle"},
+{"id":"f31","t":"sukkari","ar":"كريمة توت البري & نودل ميلك شوكلت","en":"Cranberry cream & milk chocolate noodle"},
 {"id":"f32","t":"sukkari","ar":"كريمة البقلاوة & نودل دارك شوكلت","en":"Baklava cream & dark chocolate noodle"},
 {"id":"f33","t":"sukkari","ar":"رايس كرسبي دارك شوكلت","en":"Rice Krispy dark chocolate"},
 {"id":"f34","t":"sukkari","ar":"رايس كرسبي كراميل","en":"Rice Krispy caramel"},
@@ -74,7 +74,9 @@
 {"id":"f61","t":"fig","ar":"حشوة مكسرات","en":"Nut filling"},
 {"id":"n1798209582868-6","t":"croquant","ar":"بالكروكان والفستق","en":"With croquant and pistachios","tar":"شوكلت بلجيكي","ten":"Belgian chocolate","look":{"ag":0,"as":1,"eg":0,"es":1,"pg":0.5}},
 {"id":"n1798209668859-6","t":"croquant","ar":"بالكروكان واللوز","en":"With croquant and almonds","tar":"شوكلت بلجيكي","ten":"Belgian chocolate","look":{"ag":-0.6,"as":0.92,"eg":0,"es":1,"pg":0.5}},
-{"id":"n1798209708868-6","t":"croquant","ar":"بالكروكان والبيكان","en":"With croquant and pecans","tar":"شوكلت بلجيكي","ten":"Belgian chocolate","look":{"ag":-0.6,"as":0.92,"eg":0,"es":1,"pg":0.5}}
+{"id":"n1798209708868-6","t":"croquant","ar":"بالكروكان والبيكان","en":"With croquant and pecans","tar":"شوكلت بلجيكي","ten":"Belgian chocolate","look":{"ag":-0.6,"as":0.92,"eg":0,"es":1,"pg":0.5}},
+{"id":"n1798308181910-0","ar":"كراميل مملح & رايس كرسبي دارك شوكلت","en":"Salted caramel & Rice Krispy dark chocolate","t":"sukkari"},
+{"id":"n1798308181910-1","ar":"كريمة شوكو مالت & رايس كرسبي كراميل","en":"Choco malt cream & Rice Krispy caramel","t":"sukkari"}
 ],"sheets":[
 
 ]}
