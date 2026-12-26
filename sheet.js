@@ -98,11 +98,23 @@ self.cardSheet = (() => {
      deck = { W, H, groups() → [{ key, name, list: [{ id, title, price, find }] }]، get(id) → { title, price, from }، paint(c, k, id) }
      البطاقة الضيفة مرجعها «القسم:الرقم»، وتُرسم دائمًا بآخر نص وسعر وتنسيق محفوظ في قسمها */
   const decks = {};
-  function guest(src) { const i = String(src).indexOf(':'), n = String(src).slice(0, i), id = String(src).slice(i + 1), d = i > 0 && decks[n], x = d && d.get(id); return x ? { W: d.W, H: d.H, ...x, paint: (c, k) => d.paint(c, k, id) } : null; }
+  function guest(src) { const i = String(src).indexOf(':'), n = String(src).slice(0, i), id = String(src).slice(i + 1), d = i > 0 && decks[n], x = d && d.get(id); return x ? { W: d.W, H: d.H, ...x, deck: d, id, paint: (c, k, m) => m ? d.raw(c, k, m) : d.paint(c, k, id) } : null; }
   const others = me => Object.entries(decks).filter(([n]) => n !== me).flatMap(([n, d]) => d.groups().map(g => ({ key: '@' + n + ':' + g.key, name: g.name, list: g.list.map(x => ({ ...x, src: n + ':' + x.id })) })));
   /* مكان البطاقة الضيفة: وسط عمودها ووسط صفها، والعريضتان جنب بعض ما تتداخلان */
   const seat = (right, y, H, g) => [(right ? 155.5 : 54.5) - g.W / 2, y + (H - g.H) / 2];
-  /* ما يظهر في خطوة التعديل للبطاقة الضيفة */
-  const guestInfo = g => [el('div', { className: 'fix' }, el('span', { textContent: `${g.title}، من ${g.from}` }), el('b', { textContent: g.price + ' ريال' })), el('p', { className: 'note', textContent: `تُطبع بشكلها المحفوظ. لتعديل نصها افتح قسم ${g.from}.` })];
-  return { decks, guest, others, seat, guestInfo, styleBox, print, pdf, send, text, names, merge, eq, slider, lookPanel };
+  /* تعديل البطاقة الضيفة: نص وتنسيق نسخة تخص هذه الورقة (p.mod)، والمحفوظ في قسمها ما يتغير.
+     كل قسم يعطي: copy(id)، fields(m)، auto(m, k, done) للترجمة، slides(m)، base(m)، fixed(m)، lacks(m)، raw(c, k, m) */
+  const gst = { open: false, tab: 0 };
+  function guestEdit(p, g, redraw, again) {
+    const d = g.deck, m = p.mod || d.copy(g.id), at = k => k.split('.'), get = k => { const [a, n] = at(k); return n ? m[a][n] : m[a]; }, set = (k, v) => { const [a, n] = at(k); n ? m[a][n] = v : m[a] = v; };
+    const touch = () => { p.mod = m; p.ar = m.ar; p.en = d.lacks(m) ? '' : '-'; p.miss = m.miss; redraw(); }, list = d.fields(m), id = k => 'gx-' + k.replace('.', '-');
+    const fields = list.map(([k, name, q = {}]) => { const i = el('input', { id: id(k), value: get(k) || '' }); if (q.ltr) i.dir = 'ltr'; if (q.num) i.inputMode = 'decimal';
+      i.addEventListener('input', () => { set(k, q.num ? kit.digits(i.value) : i.value); d.auto?.(m, k, () => { for (const [x] of list) if (x !== k && $(id(x))) $(id(x)).value = get(x) || ''; touch(); }); touch(); }); return el('div', {}, el('label', { htmlFor: i.id, textContent: name }), i); });
+    const parts = d.slides(m); gst.tab = Math.min(gst.tab, parts.length - 1); const fixed = d.fixed(m);
+    return [el('p', { className: 'note', style: 'color:inherit', textContent: `من قسم ${g.from}. تعديلك هنا لهذه الورقة فقط.` }), ...fields, ...(fixed ? [el('div', { className: 'fix' }, el('span', { textContent: 'السعر، يتغير من الإدارة' }), el('b', { textContent: fixed + ' ريال' }))] : []),
+      styleBox('gStyle', gst.open, () => { gst.open = !gst.open; again(); if (gst.open) $('gStyle').scrollIntoView({ block: 'center' }); },
+        el('div', { className: 'seg tabs' }, ...parts.map(([name], n) => { const b = kit.btn(name, '', () => { gst.tab = n; again(); }); b.setAttribute('aria-pressed', n === gst.tab); return b; })), ...parts[gst.tab].slice(1).map(v => slider('gx-l-' + v[0], v, k => m.look[k], (k, n) => { m.look[k] = n; touch(); }))),
+      kit.btn('رجّع البطاقة مثل المحفوظة', '', () => { delete p.mod; p.miss = []; p.ar = g.title; p.en = '-'; again(); })];
+  }
+  return { decks, guest, others, seat, guestEdit, styleBox, print, pdf, send, text, names, merge, eq, slider, lookPanel };
 })();

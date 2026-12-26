@@ -56,7 +56,7 @@
   /* البطاقة الضيفة من قسم ثاني: guest، ومرجعها في src */
   const live = p => p?.guest ? cardSheet.guest(p.src) : null, alive = p => p.guest ? !!live(p) : !!T(p.t);
   const box = (i, back, id) => { const g = live(item(id)), [x, y0] = at(i, back), tall = items.some(p => live(p)?.H > 62), y = tall ? 2.85 + (i >> 1) * 72.9 + (72.1 - H) / 2 : y0; return g ? [...cardSheet.seat(x > 90, y, H, g), g.W, g.H] : [x, y, W, H]; };
-  const paint = (c, x, y, k, p) => { if (!p.guest) return card(c, x, y, k, p); const g = live(p); if (g) { c.save(); c.translate(x, y); g.paint(c, k); c.restore(); } return false; };
+  const paint = (c, x, y, k, p) => { if (!p.guest) return card(c, x, y, k, p); const g = live(p); let small = false; if (g) { c.save(); c.translate(x, y); small = !!g.paint(c, k, p.mod); c.restore(); } return small; };
   const o = { W, H, get slots() { return slots; }, size: id => box(0, false, id).slice(2), at: box, paint: (c, k, id) => paint(c, 0, 0, k, item(id)) };
   const bad = p => p.miss?.length || !p.ar.trim() || !p.en.trim() || (p.far.trim() && !p.fen.trim());
   function draw() {
@@ -152,16 +152,15 @@
       draw(); }); return el('div', {}, el('label', { htmlFor: i.id, textContent: text }), i); };
     const slide = (k, text, lo, hi, a, b, by = .1) => cardSheet.slider('e-' + k, [k, text, lo, hi, a, b, by], k => p.look[k], (k, n) => { p.look[k] = n; draw(); });
     /* التعديل المعتاد: الحشوة والأسماء فقط. وأشرطة التنسيق داخل زر «التنسيق» */
-    const g = live(p), fields = g ? cardSheet.guestInfo(g) : [f('ar', 'اسم الصنف'), f('far', 'الحشوة أو المكسرات'), f('en', 'اسم الصنف بالإنجليزي', 1), f('fen', 'ترجمة الحشوة، راجعها وعدّلها', 1), el('div', { className: 'fix' }, el('span', { textContent: 'السعر ثابت، يتغير من الإدارة' }), el('b', { textContent: T(p.t).price + ' ريال' }))];
+    const g = live(p), fields = g ? cardSheet.guestEdit(p, g, draw, () => { edit(); draw(); }) : [f('ar', 'اسم الصنف'), f('far', 'الحشوة أو المكسرات'), f('en', 'اسم الصنف بالإنجليزي', 1), f('fen', 'ترجمة الحشوة، راجعها وعدّلها', 1), el('div', { className: 'fix' }, el('span', { textContent: 'السعر ثابت، يتغير من الإدارة' }), el('b', { textContent: T(p.t).price + ' ريال' }))];
     const parts = { ar: ['العربي', () => [slide('ag', 'المسافة بين السطرين', -1.6, 2.4, 'أقرب', 'أبعد'), slide('as', 'حجم الخط', .6, 1.6, 'أصغر', 'أكبر', .01)]],
       en: ['الإنجليزي', () => [slide('eg', 'المسافة بين السطرين', -1.6, 2.4, 'أقرب', 'أبعد'), slide('es', 'حجم الخط', .6, 1.6, 'أصغر', 'أكبر', .01)]],
       pr: ['السعر والكيلو', () => [slide('pg', 'المسافة بين السعر والكيلو', -9, 5, 'أقرب', 'أبعد', .5)]] };
     const view = el('canvas', { id: 'sCard', className: 'one', width: Math.round((g || o).W * 10), height: Math.round((g || o).H * 10) }); view.setAttribute('role', 'img'); view.setAttribute('aria-label', 'البطاقة المختارة');
     if (!g) view.addEventListener('click', e => { const y = (e.clientY - view.getBoundingClientRect().top) / view.clientHeight * H; const t = y < 28.5 ? 'ar' : y < 42 ? 'en' : 'pr'; if (styling) { tab2 = t; edit(); draw(); } else $({ ar: 'e-far', en: 'e-fen' }[t])?.focus(); });
-    const go = (d, text, name) => { const b = btn(text, '', () => { do sel = (sel + d + MAX) % MAX; while (!slots[sel]); edit(); draw(); }); b.setAttribute('aria-label', name); b.hidden = slots.filter(Boolean).length < 2; return b; };
-    $('sItems').replaceChildren(el('section', { className: 'prod' }, el('div', { className: 'big' }, go(-1, '‹', 'البطاقة السابقة'), view, go(1, '›', 'البطاقة التالية')), el('p', { className: 'note', id: 'sNote' }), ...fields,
-      el('div', { className: 'three' }, btn('انقلها', '', () => { moving = !moving; draw(); if (moving) { $('sPage').scrollIntoView({ block: 'nearest' }); say('اضغط المكان الجديد في الورقة'); } }), btn('كرّرها', '', () => { const i = slots.indexOf(0); if (i < 0) return say(`الورقة ممتلئة: ${MAX} بطاقات`); slots[i] = p.id; draw(); say('انضافت نسخة ثانية'); }),
-        btn('شيلها', 'del', () => { slots[sel] = 0; if (!count(p.id)) { cancel(p.id); items = items.filter(x => x !== p); } sel = slots.findIndex(Boolean); if (items.length) { edit(); draw(); } else shut(1); })),
+    const go = (d, text, name) => { const b = btn(text, '', () => { do sel = (sel + d + MAX) % MAX; while (!slots[sel]); edit(); draw(); }); b.setAttribute('aria-label', name); b.disabled = slots.filter(Boolean).length < 2; return b; };
+    $('sItems').replaceChildren(el('section', { className: 'prod' }, el('div', { className: 'big' }, go(-1, '‹', 'البطاقة السابقة'), view, go(1, '›', 'البطاقة التالية')), el('p', { className: 'nth', textContent: `البطاقة ${slots.slice(0, sel + 1).filter(Boolean).length} من ${slots.filter(Boolean).length}` }), el('div', { className: 'three' }, btn('انقلها', '', () => { moving = !moving; draw(); if (moving) { $('sPage').scrollIntoView({ block: 'nearest' }); say('اضغط المكان الجديد في الورقة'); } }), btn('كرّرها', '', () => { const i = slots.indexOf(0); if (i < 0) return say(`الورقة ممتلئة: ${MAX} بطاقات`); slots[i] = p.id; draw(); say('انضافت نسخة ثانية'); }),
+        btn('شيلها', 'del', () => { slots[sel] = 0; if (!count(p.id)) { cancel(p.id); items = items.filter(x => x !== p); } sel = slots.findIndex(Boolean); if (items.length) { edit(); draw(); } else shut(1); })), el('p', { className: 'note', id: 'sNote' }), ...fields,
       ...g ? [] : [cardSheet.styleBox('sStyle', styling, () => { styling = !styling; edit(); draw(); if (styling) $('sStyle').scrollIntoView({ block: 'center' }); },
         el('div', { className: 'seg tabs' }, ...Object.entries(parts).map(([k, [name]]) => { const b = btn(name, '', () => { tab2 = k; edit(); draw(); }); b.setAttribute('aria-pressed', k === tab2); return b; })), ...parts[tab2][1](),
         el('div', { className: 'two' }, btn('التنسيق لكل البطاقات', '', () => { look = { ...p.look }; items.forEach(x => x.look = { ...look }); draw(); say('صار التنسيق نفسه لكل البطاقات'); }), btn('رجّع التنسيق الأصلي', '', () => { p.look = { ...PLAIN }; look = { ...PLAIN }; edit(); draw(); })))]));
@@ -243,8 +242,8 @@
   }
   const scope = () => ($('sW2').checked ? items : [item(slots[sel])]).filter(p => !p.guest);
   function saveForm() {
-    const all = $('sW2').checked, same = data.sheets.find(x => plain(x.name) === plain($('sName').value) && plain(x.name)); $('sNameBox').hidden = !all; $('sAsNewBox').hidden = !scope().some(renamed);
-    $('sSaveTip').textContent = !all ? 'تنحفظ البطاقة بنصها ومسافاتها، وتطلع جاهزة كل مرة تختارها.' : same ? 'فيه ورقة بهذا الاسم، وبيتم تحديثها.' : 'تنحفظ الورقة كاملة بترتيبها، وتفتحها وتطبعها بضغطة.';
+    const all = $('sW2').checked, same = data.sheets.find(x => plain(x.name) === plain($('sName').value) && plain(x.name)); $('sNameBox').hidden = !all; const loose = all && items.some(p => p.mod); $('sAsNewBox').hidden = !scope().some(renamed);
+    $('sSaveTip').textContent = !all ? 'تنحفظ البطاقة بنصها ومسافاتها، وتطلع جاهزة كل مرة تختارها.' : same ? 'فيه ورقة بهذا الاسم، وبيتم تحديثها.' : 'تنحفظ الورقة كاملة بترتيبها، وتفتحها وتطبعها بضغطة.'; if (loose) $('sSaveTip').textContent += ' تعديلك على بطاقات الأقسام الثانية للطباعة الآن فقط، وما ينحفظ مع الورقة.';
   }
   $('sSave').addEventListener('click', () => { if (!ready()) return; $('sKey').value = $('sSaveBad').textContent = ''; $('sName').value = data.sheets.find(x => x.id === cur)?.name || ''; $(cur || item(slots[sel])?.guest ? 'sW2' : 'sW1').checked = true; $('sAsNew').checked = true; saveForm(); $('sSaveBox').showModal(); });
   $('sSaveF').addEventListener('input', saveForm); $('sSaveNo').addEventListener('click', () => $('sSaveBox').close());
@@ -279,7 +278,11 @@
   }
   cardSheet.decks.stuffed = { W, H, groups: () => [{ key: 'all', name: 'تمور محشية', list: data.fills.filter(f => T(f.t)).map(f => { const t = T(f.t), title = [f.tar || t.ar, f.ar].filter(Boolean).join('، '); return { id: f.id, title, price: t.price, find: title }; }) }],
     get: id => { const f = data.fills.find(f => f.id === id), t = f && T(f.t); return t ? { title: [f.tar || t.ar, f.ar].filter(Boolean).join('، '), price: t.price, from: 'تمور محشية' } : null; },
-    paint: (c, k, id) => { const f = data.fills.find(f => f.id === id); if (f) card(c, 0, 0, k, { ...fromFill(f), look: { ...PLAIN, ...f.look } }); } };
+    paint: (c, k, id) => { const f = data.fills.find(f => f.id === id); if (f) card(c, 0, 0, k, { ...fromFill(f), look: { ...PLAIN, ...f.look } }); },
+    raw: (c, k, m) => card(c, 0, 0, k, m), copy: id => { const f = data.fills.find(f => f.id === id); return { ...fromFill(f), look: { ...PLAIN, ...f.look }, id }; }, base: () => ({ ...PLAIN }), fixed: m => T(m.t)?.price, lacks: m => !m.en.trim() || !!m.far.trim() && !m.fen.trim(),
+    fields: () => [['ar', 'اسم الصنف'], ['far', 'الحشوة أو المكسرات'], ['en', 'اسم الصنف بالإنجليزي', { ltr: 1 }], ['fen', 'ترجمة الحشوة، راجعها وعدّلها', { ltr: 1 }]],
+    auto: (m, k, done) => { if (k === 'far') translate(m.far, 'g' + m.id, (en, miss) => { m.fen = en; m.miss = miss; done(); }); if (k === 'fen') { cancel('g' + m.id); m.miss = []; } },
+    slides: () => [['العربي', ['ag', 'المسافة بين السطرين', -1.6, 2.4, 'أقرب', 'أبعد', .1], ['as', 'حجم الخط', .6, 1.6, 'أصغر', 'أكبر', .01]], ['الإنجليزي', ['eg', 'المسافة بين السطرين', -1.6, 2.4, 'أقرب', 'أبعد', .1], ['es', 'حجم الخط', .6, 1.6, 'أصغر', 'أكبر', .01]], ['السعر والكيلو', ['pg', 'المسافة بين السعر والكيلو', -9, 5, 'أقرب', 'أبعد', .5]]] };
   addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('dialog[open]')) pull().then(n => { if (n && !$('stuffed').hidden) say('تحدّثت الأصناف والأسعار'); }).catch(() => {}); });
   self.stuffed = { pdf: () => cardSheet.pdf(o, $('sSide2').checked), back, online };
   let sentData = null;
